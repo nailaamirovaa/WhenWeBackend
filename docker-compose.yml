@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: whenwe
+      POSTGRES_PASSWORD: whenwe
+      POSTGRES_DB: whenwe
+    ports:
+      - '5432:5432'
+    volumes:
+      - whenwe_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U whenwe']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://whenwe:whenwe@postgres:5432/whenwe?schema=public
+      REDIS_URL: redis://redis:6379
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-change-me-access-secret}
+      JWT_ACCESS_TTL: 15m
+      JWT_REFRESH_TTL_DAYS: 30
+      MEMBER_TOKEN_SECRET: ${MEMBER_TOKEN_SECRET:-change-me-member-token-secret}
+      SHARE_TOKEN_SECRET: ${SHARE_TOKEN_SECRET:-change-me-share-token-secret}
+      SMS_PROVIDER: console
+      APNS_PROVIDER: console
+      APPSTORE_ENVIRONMENT: Sandbox
+      WEB_RSVP_ORIGIN: ${WEB_RSVP_ORIGIN:-http://localhost:5173}
+    ports:
+      - '3000:3000'
+    command: sh -c "npx prisma migrate deploy && npx prisma db seed && node dist/main.js"
+
+volumes:
+  whenwe_pgdata:

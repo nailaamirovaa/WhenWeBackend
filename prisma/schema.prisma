@@ -1,0 +1,542 @@
+// WhenWe backend — Prisma schema
+// See /Users/naimrva/Desktop/whenwe-backend-prompt.md §3 for the domain spec this mirrors.
+// UUIDs: Prisma has no native uuid v7 generator, so all IDs use uuid() (v4) — see DECISIONS.md.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// Enums
+// ─────────────────────────────────────────────────────────────────────────
+
+enum ActivityType {
+  football
+  poker
+  board_games
+  badminton
+  gaming
+  other
+}
+
+enum MembershipRole {
+  organizer
+  co_organizer
+  member
+}
+
+enum MembershipStatus {
+  active
+  removed
+}
+
+enum JoinedVia {
+  link
+  app
+}
+
+enum EventStatus {
+  draft
+  open
+  confirmed
+  cancelled
+  completed
+}
+
+enum RsvpResponse {
+  going
+  maybe
+  not_going
+}
+
+enum RsvpSource {
+  app
+  web
+}
+
+enum WaitlistState {
+  waiting
+  promoted
+  expired
+}
+
+enum AvailabilitySlot {
+  am
+  pm
+  eve
+}
+
+enum AvailabilityState {
+  free
+  maybe
+  busy
+}
+
+enum BundleEnv {
+  sandbox
+  production
+}
+
+enum SubscriptionStatus {
+  trial
+  active
+  grace
+  expired
+  revoked
+}
+
+enum SupportTicketStatus {
+  open
+  in_progress
+  resolved
+  closed
+}
+
+enum FeatureSuggestionStatus {
+  submitted
+  under_review
+  planned
+  shipped
+  declined
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// 3.1 User & auth
+// ─────────────────────────────────────────────────────────────────────────
+
+model User {
+  id           String    @id @default(uuid())
+  phoneE164    String?   @unique @map("phone_e164")
+  appleUserId  String?   @unique @map("apple_user_id")
+  fullName     String?   @map("full_name")
+  avatarUrl    String?   @map("avatar_url")
+  email        String?
+  locale       String    @default("en")
+  timeZone     String    @default("UTC") @map("time_zone")
+  isPro        Boolean   @default(false) @map("is_pro")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  deletedAt    DateTime? @map("deleted_at")
+
+  refreshTokens        RefreshToken[]
+  ownedGroups          Group[]                @relation("GroupOwner")
+  memberships          Membership[]
+  createdEvents        Event[]                @relation("EventCreator")
+  pushDevices          PushDevice[]
+  notificationPref     NotificationPreference?
+  notificationLogs     NotificationLog[]
+  availability         Availability[]
+  subscriptions        Subscription[]
+  eventPasses          EventPass[]
+  supportTickets       SupportTicket[]
+  featureSuggestions   FeatureSuggestion[]
+  analyticsEvents      AnalyticsEvent[]
+
+  @@map("users")
+}
+
+model PhoneVerification {
+  id           String    @id @default(uuid())
+  phoneE164    String    @map("phone_e164")
+  codeHash     String    @map("code_hash")
+  attempts     Int       @default(0)
+  expiresAt    DateTime  @map("expires_at")
+  consumedAt   DateTime? @map("consumed_at")
+  sendCount    Int       @default(1) @map("send_count")
+  lastSentAt   DateTime  @default(now()) @map("last_sent_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  @@index([phoneE164])
+  @@map("phone_verifications")
+}
+
+model RefreshToken {
+  id                String    @id @default(uuid())
+  userId            String    @map("user_id")
+  refreshTokenHash  String    @map("refresh_token_hash")
+  deviceId          String?   @map("device_id")
+  platform          String?
+  userAgent         String?   @map("user_agent")
+  expiresAt         DateTime  @map("expires_at")
+  revokedAt         DateTime? @map("revoked_at")
+  replacedByTokenId String?   @map("replaced_by_token_id")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// 3.2 Groups & membership
+// ─────────────────────────────────────────────────────────────────────────
+
+model Group {
+  id              String    @id @default(uuid())
+  name            String
+  activityType    ActivityType @map("activity_type")
+  activityLabel   String?   @map("activity_label")
+  emoji           String    @default("🎯")
+  photoUrl        String?   @map("photo_url")
+  ownerId         String    @map("owner_id")
+  defaultTimeZone String    @default("UTC") @map("default_time_zone")
+  inviteCode      String    @unique @map("invite_code")
+  archivedAt      DateTime? @map("archived_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  deletedAt       DateTime? @map("deleted_at")
+
+  owner            User               @relation("GroupOwner", fields: [ownerId], references: [id])
+  memberships      Membership[]
+  events           Event[]
+  recurringSeries  RecurringSeries[]
+
+  @@map("groups")
+}
+
+model Membership {
+  id          String            @id @default(uuid())
+  groupId     String            @map("group_id")
+  userId      String?           @map("user_id")
+  displayName String            @map("display_name")
+  role        MembershipRole    @default(member)
+  status      MembershipStatus  @default(active)
+  joinedVia   JoinedVia         @default(link) @map("joined_via")
+  avatarUrl   String?           @map("avatar_url")
+  memberTokenId String?         @unique @map("member_token_id")
+  createdAt   DateTime          @default(now()) @map("created_at")
+  updatedAt   DateTime          @updatedAt @map("updated_at")
+
+  group  Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user   User? @relation(fields: [userId], references: [id])
+
+  rsvps          Rsvp[]
+  rsvpHistories  RsvpHistory[]
+  waitlistEntries WaitlistEntry[]
+  eventCharges   EventCharge[]
+
+  @@unique([groupId, userId])
+  @@index([groupId])
+  @@map("memberships")
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// 3.3 Events & RSVP
+// ─────────────────────────────────────────────────────────────────────────
+
+model Event {
+  id                 String       @id @default(uuid())
+  groupId            String       @map("group_id")
+  title              String?
+  activityType       ActivityType @map("activity_type")
+  startsAt           DateTime     @map("starts_at")
+  timeZone           String       @map("time_zone")
+  durationMin        Int          @default(90) @map("duration_min")
+  locationName       String?      @map("location_name")
+  locationAddress    String?      @map("location_address")
+  lat                Float?
+  lng                Float?
+  notes              String?
+  capacity           Int?
+  minPlayers         Int?         @map("min_players")
+  costPerPerson      Int?         @map("cost_per_person")
+  currency           String?      @default("USD")
+  waitlistEnabled    Boolean      @default(false) @map("waitlist_enabled")
+  status             EventStatus  @default(open)
+  recurringSeriesId  String?      @map("recurring_series_id")
+  createdBy          String       @map("created_by")
+  shareSlug          String       @unique @map("share_slug")
+  completedAt        DateTime?    @map("completed_at")
+  cancelledAt        DateTime?    @map("cancelled_at")
+  createdAt          DateTime     @default(now()) @map("created_at")
+  updatedAt          DateTime     @updatedAt @map("updated_at")
+  deletedAt          DateTime?    @map("deleted_at")
+
+  group           Group            @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  creator         User             @relation("EventCreator", fields: [createdBy], references: [id])
+  recurringSeries RecurringSeries? @relation(fields: [recurringSeriesId], references: [id])
+
+  rsvps           Rsvp[]
+  rsvpHistories   RsvpHistory[]
+  waitlistEntries WaitlistEntry[]
+  eventCharges    EventCharge[]
+  eventPasses     EventPass[]
+
+  @@index([groupId])
+  @@index([startsAt])
+  @@map("events")
+}
+
+model Rsvp {
+  id           String       @id @default(uuid())
+  eventId      String       @map("event_id")
+  membershipId String       @map("membership_id")
+  response     RsvpResponse
+  respondedAt  DateTime     @default(now()) @map("responded_at")
+  source       RsvpSource   @default(app)
+  guestCount   Int          @default(0) @map("guest_count")
+  createdAt    DateTime     @default(now()) @map("created_at")
+  updatedAt    DateTime     @updatedAt @map("updated_at")
+
+  event      Event      @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  membership Membership @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, membershipId])
+  @@index([eventId])
+  @@map("rsvps")
+}
+
+model RsvpHistory {
+  id           String       @id @default(uuid())
+  eventId      String       @map("event_id")
+  membershipId String       @map("membership_id")
+  response     RsvpResponse
+  source       RsvpSource   @default(app)
+  guestCount   Int          @default(0) @map("guest_count")
+  recordedAt   DateTime     @default(now()) @map("recorded_at")
+
+  event      Event      @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  membership Membership @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+
+  @@index([eventId])
+  @@index([membershipId])
+  @@map("rsvp_history")
+}
+
+model WaitlistEntry {
+  id           String        @id @default(uuid())
+  eventId      String        @map("event_id")
+  membershipId String        @map("membership_id")
+  position     Int
+  state        WaitlistState @default(waiting)
+  promotedAt   DateTime?     @map("promoted_at")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+
+  event      Event      @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  membership Membership @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, membershipId])
+  @@index([eventId, state, position])
+  @@map("waitlist_entries")
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// 3.4 Recurring
+// ─────────────────────────────────────────────────────────────────────────
+
+model RecurringSeries {
+  id         String   @id @default(uuid())
+  groupId    String   @map("group_id")
+  rrule      String?
+  weekdays   Int[]    @default([])
+  time       String?
+  interval   Int      @default(1)
+  timeZone   String   @map("time_zone")
+  template   Json
+  askOffset  String?  @map("ask_offset")
+  active     Boolean  @default(true)
+  nextRunAt  DateTime? @map("next_run_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  group  Group   @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  events Event[]
+
+  @@index([groupId])
+  @@map("recurring_series")
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// 3.5 Availability
+// ─────────────────────────────────────────────────────────────────────────
+
+model Availability {
+  id        String            @id @default(uuid())
+  userId    String            @map("user_id")
+  weekday   Int
+  slot      AvailabilitySlot
+  state     AvailabilityState @default(free)
+  updatedAt DateTime          @updatedAt @map("updated_at")
+  createdAt DateTime          @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, weekday, slot])
+  @@map("availability")
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// 3.6 Payments (tracking only)
+// ─────────────────────────────────────────────────────────────────────────
+
+model EventCharge {
+  id           String    @id @default(uuid())
+  eventId      String    @map("event_id")
+  membershipId String    @map("membership_id")
+  amount       Int
+  currency     String    @default("USD")
+  paid         Boolean   @default(false)
+  paidAt       DateTime? @map("paid_at")
+  markedBy     String?   @map("marked_by")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  event      Event      @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  membership Membership @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, membershipId])
+  @@map("event_charges")
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// 3.8 Notifications & devices
+// ─────────────────────────────────────────────────────────────────────────
+
+model PushDevice {
+  id         String    @id @default(uuid())
+  userId     String    @map("user_id")
+  apnsToken  String    @map("apns_token")
+  bundleEnv  BundleEnv @default(sandbox) @map("bundle_env")
+  deviceId   String    @map("device_id")
+  lastSeenAt DateTime  @default(now()) @map("last_seen_at")
+  active     Boolean   @default(true)
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, deviceId])
+  @@index([apnsToken])
+  @@map("push_devices")
+}
+
+model NotificationPreference {
+  id                  String   @id @default(uuid())
+  userId              String   @unique @map("user_id")
+  newGamePosted       Boolean  @default(true) @map("new_game_posted")
+  rsvpChanges         Boolean  @default(true) @map("rsvp_changes")
+  gameConfirmed       Boolean  @default(true) @map("game_confirmed")
+  dayBeforeNudge      Boolean  @default(true) @map("day_before_nudge")
+  weeklyRecurringAsk  Boolean  @default(true) @map("weekly_recurring_ask")
+  quietStart          String   @default("22:00") @map("quiet_start")
+  quietEnd            String   @default("08:00") @map("quiet_end")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+  createdAt           DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notification_preferences")
+}
+
+model NotificationLog {
+  id         String   @id @default(uuid())
+  userId     String   @map("user_id")
+  category   String
+  payload    Json
+  result     String
+  dedupeKey  String?  @map("dedupe_key")
+  sentAt     DateTime @default(now()) @map("sent_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, category])
+  @@index([dedupeKey])
+  @@map("notification_logs")
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// 3.9 Billing
+// ─────────────────────────────────────────────────────────────────────────
+
+model Subscription {
+  id                    String             @id @default(uuid())
+  userId                String             @map("user_id")
+  originalTransactionId String             @unique @map("original_transaction_id")
+  productId             String             @map("product_id")
+  status                SubscriptionStatus @default(trial)
+  expiresAt             DateTime           @map("expires_at")
+  autoRenew             Boolean            @default(true) @map("auto_renew")
+  environment           BundleEnv          @default(sandbox)
+  latestTransactionId   String?            @map("latest_transaction_id")
+  rawPayload            Json?              @map("raw_payload")
+  createdAt             DateTime           @default(now()) @map("created_at")
+  updatedAt             DateTime           @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("subscriptions")
+}
+
+model EventPass {
+  id            String    @id @default(uuid())
+  userId        String    @map("user_id")
+  eventId       String?   @map("event_id")
+  transactionId String    @unique @map("transaction_id")
+  redeemedAt    DateTime? @map("redeemed_at")
+  expiresAt     DateTime? @map("expires_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event Event? @relation(fields: [eventId], references: [id])
+
+  @@index([userId])
+  @@map("event_passes")
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// 3.10 Support & analytics
+// ─────────────────────────────────────────────────────────────────────────
+
+model SupportTicket {
+  id        String              @id @default(uuid())
+  userId    String?             @map("user_id")
+  type      String
+  subject   String
+  body      String
+  status    SupportTicketStatus @default(open)
+  createdAt DateTime            @default(now()) @map("created_at")
+  updatedAt DateTime            @updatedAt @map("updated_at")
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@map("support_tickets")
+}
+
+model FeatureSuggestion {
+  id        String                   @id @default(uuid())
+  userId    String?                  @map("user_id")
+  subject   String
+  body      String
+  status    FeatureSuggestionStatus  @default(submitted)
+  createdAt DateTime                 @default(now()) @map("created_at")
+  updatedAt DateTime                 @updatedAt @map("updated_at")
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@map("feature_suggestions")
+}
+
+model AnalyticsEvent {
+  id        String   @id @default(uuid())
+  userId    String?  @map("user_id")
+  name      String
+  props     Json     @default("{}")
+  clientTs  DateTime @map("client_ts")
+  serverTs  DateTime @default(now()) @map("server_ts")
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([name, serverTs])
+  @@index([userId])
+  @@map("analytics_events")
+}
