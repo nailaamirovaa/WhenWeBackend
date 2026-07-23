@@ -1,0 +1,1032 @@
+{
+  "info": {
+    "name": "WhenWe API",
+    "description": "WhenWe backend — auth, groups, events, tokenless web RSVP, recurring, waitlist, availability, payments, stats, notifications, billing, widget, support, analytics. Import the WhenWe Local environment alongside this collection, then run requests top-to-bottom inside each folder — key responses (tokens, ids, slugs) auto-populate environment variables via each request's Tests script.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "1. Auth",
+      "item": [
+        {
+          "name": "Phone: Start Verification",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone_e164\": \"{{phone_e164}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/api/v1/auth/phone/start", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "phone", "start"] },
+            "description": "Sends (logs, with the default console SMS provider) a 6-digit OTP. Check the API server log for `[DEV OTP] <phone> -> <code>` and paste the code into the `otp_code` environment variable before running Verify."
+          }
+        },
+        {
+          "name": "Phone: Verify Code",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  pm.environment.set('access_token', body.tokens.access_token);",
+                  "  pm.environment.set('refresh_token', body.tokens.refresh_token);",
+                  "  pm.environment.set('user_id', body.user.id);",
+                  "  console.log('Saved access_token / refresh_token / user_id');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone_e164\": \"{{phone_e164}}\",\n  \"code\": \"{{otp_code}}\",\n  \"device_id\": \"{{device_id}}\",\n  \"platform\": \"ios\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/api/v1/auth/phone/verify", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "phone", "verify"] },
+            "description": "On success, auto-saves access_token/refresh_token/user_id for every other request in this collection."
+          }
+        },
+        {
+          "name": "Sign in with Apple",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identity_token\": \"<paste a real Apple identity_token here>\",\n  \"authorization_code\": \"<optional>\",\n  \"full_name\": \"Alex Organizer\",\n  \"device_id\": \"{{device_id}}\",\n  \"platform\": \"ios\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/api/v1/auth/apple", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "apple"] },
+            "description": "Requires a real Sign in with Apple identity_token (from a device/simulator) — the server verifies it against Apple's live JWKS."
+          }
+        },
+        {
+          "name": "Refresh Tokens",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  pm.environment.set('access_token', body.access_token);",
+                  "  pm.environment.set('refresh_token', body.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"{{refresh_token}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/api/v1/auth/refresh", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "refresh"] },
+            "description": "Rotates the refresh token. Reusing an already-rotated token revokes every session for that user (theft detection)."
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"{{refresh_token}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/api/v1/auth/logout", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "logout"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Users",
+      "item": [
+        {
+          "name": "Get Me",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/v1/users/me", "host": ["{{base_url}}"], "path": ["api", "v1", "users", "me"] }
+          }
+        },
+        {
+          "name": "Update Me",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Alex Organizer\",\n  \"locale\": \"en\",\n  \"time_zone\": \"America/New_York\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/api/v1/users/me", "host": ["{{base_url}}"], "path": ["api", "v1", "users", "me"] }
+          }
+        },
+        {
+          "name": "Delete Me",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{base_url}}/api/v1/users/me", "host": ["{{base_url}}"], "path": ["api", "v1", "users", "me"] },
+            "description": "GDPR-style deletion: anonymizes PII, revokes sessions. Destructive — only run this against a throwaway test user."
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Groups",
+      "item": [
+        {
+          "name": "Create Group",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const body = pm.response.json();",
+                  "  pm.environment.set('group_id', body.id);",
+                  "  pm.environment.set('invite_code', body.invite_code);",
+                  "  if (body.memberships && body.memberships[0]) {",
+                  "    pm.environment.set('membership_id', body.memberships[0].id);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sunday Football\",\n  \"activity_type\": \"football\",\n  \"emoji\": \"⚽️\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/api/v1/groups", "host": ["{{base_url}}"], "path": ["api", "v1", "groups"] },
+            "description": "Free accounts may organize exactly one active group — a second call returns 403 requires_pro (paywall_trigger: second_group)."
+          }
+        },
+        {
+          "name": "List My Groups",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/v1/groups", "host": ["{{base_url}}"], "path": ["api", "v1", "groups"] }
+          }
+        },
+        {
+          "name": "Get Group Detail",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  if (body.members && body.members[0]) {",
+                  "    pm.environment.set('membership_id', body.members[0].id);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/groups/{{group_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "groups", "{{group_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Group",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sunday Football (Renamed)\",\n  \"emoji\": \"🏈\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/groups/{{group_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "groups", "{{group_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Rotate Invite Link",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "  pm.environment.set('invite_code', pm.response.json().invite_code);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/groups/{{group_id}}/invite-link",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "groups", "{{group_id}}", "invite-link"]
+            }
+          }
+        },
+        {
+          "name": "Join Preview (public)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/groups/join/{{invite_code}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "groups", "join", "{{invite_code}}"]
+            },
+            "description": "No auth required — the deep-link landing preview shown before installing the app."
+          }
+        },
+        {
+          "name": "Add Member",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"display_name\": \"Jordan\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/groups/{{group_id}}/members",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "groups", "{{group_id}}", "members"]
+            },
+            "description": "Adds a name-only member with no account needed (organizer/co-organizer only)."
+          }
+        },
+        {
+          "name": "Remove Member",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/v1/groups/{{group_id}}/members/{{membership_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "groups", "{{group_id}}", "members", "{{membership_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Claim Membership",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"member_token\": \"{{member_token}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/groups/{{group_id}}/members/claim",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "groups", "{{group_id}}", "members", "claim"]
+            },
+            "description": "Links the *currently authenticated* user to an existing tokenless membership. Run 'Web → Submit Public RSVP' first to populate {{member_token}}, then switch access_token to a different (newly authenticated) user before calling this."
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Events",
+      "item": [
+        {
+          "name": "Create Event",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const body = pm.response.json();",
+                  "  pm.environment.set('event_id', body.id);",
+                  "  pm.environment.set('share_slug', body.share_slug);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"cost_per_person\": 500,\n  \"currency\": \"USD\",\n  \"waitlist_enabled\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/groups/{{group_id}}/events",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "groups", "{{group_id}}", "events"]
+            },
+            "description": "Returns the event plus a share_card payload (share_url points at the tokenless /w/:share_slug page). Bump `starts_at` to a future date before running."
+          }
+        },
+        {
+          "name": "List Upcoming Events",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/events?limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "events"],
+              "query": [{ "key": "limit", "value": "20" }]
+            }
+          }
+        },
+        {
+          "name": "Get Event",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/events/{{event_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "events", "{{event_id}}"]
+            },
+            "description": "Live RSVP breakdown + status (open/confirmed/cancelled/completed)."
+          }
+        },
+        {
+          "name": "Update Event",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location_name\": \"Riverside Pitch (Field 2)\",\n  \"notes\": \"Bring both jerseys\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/events/{{event_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "events", "{{event_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Cancel Event",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/events/{{event_id}}/cancel",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "events", "{{event_id}}", "cancel"]
+            }
+          }
+        },
+        {
+          "name": "Complete Event",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/events/{{event_id}}/complete",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "events", "{{event_id}}", "complete"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. RSVP (app)",
+      "item": [
+        {
+          "name": "RSVP Going",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"response\": \"going\",\n  \"guest_count\": 0\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/events/{{event_id}}/rsvp",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "events", "{{event_id}}", "rsvp"]
+            },
+            "description": "Requires the current user to already be a member of the event's group (they upsert their own membership's RSVP)."
+          }
+        },
+        {
+          "name": "RSVP Maybe",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"response\": \"maybe\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/events/{{event_id}}/rsvp",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "events", "{{event_id}}", "rsvp"]
+            }
+          }
+        },
+        {
+          "name": "RSVP Not Going",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"response\": \"not_going\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/events/{{event_id}}/rsvp",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "events", "{{event_id}}", "rsvp"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Waitlist",
+      "item": [
+        {
+          "name": "Get Waitlist",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/events/{{event_id}}/waitlist",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "events", "{{event_id}}", "waitlist"]
+            }
+          }
+        },
+        {
+          "name": "Promote Next Waiting",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/events/{{event_id}}/waitlist/promote",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "events", "{{event_id}}", "waitlist", "promote"]
+            },
+            "description": "Manual override — normally auto-promotion handles this when a `going` RSVP frees a capacity slot."
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Recurring (Pro)",
+      "item": [
+        {
+          "name": "Create Recurring Series",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  pm.environment.set('recurring_id', pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"weekdays\": [1],\n  \"time\": \"20:00\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"ask_offset\": \"3d\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"cost_per_person\": 500,\n    \"currency\": \"USD\",\n    \"waitlist_enabled\": true\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/groups/{{group_id}}/recurring",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "groups", "{{group_id}}", "recurring"]
+            },
+            "description": "Pro-only — free accounts get 403 requires_pro (paywall_trigger: recurring). Verify a StoreKit transaction via Billing → Verify Transaction first, or insert a Subscription row directly for local testing."
+          }
+        },
+        {
+          "name": "Get Recurring Series",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/recurring/{{recurring_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "recurring", "{{recurring_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Recurring Series",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"time\": \"19:30\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/recurring/{{recurring_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "recurring", "{{recurring_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Stop Recurring Series",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/v1/recurring/{{recurring_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "recurring", "{{recurring_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Availability",
+      "item": [
+        {
+          "name": "Get My Availability",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/users/me/availability",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "users", "me", "availability"]
+            }
+          }
+        },
+        {
+          "name": "Update My Availability",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entries\": [\n    { \"weekday\": 1, \"slot\": \"eve\", \"state\": \"free\" },\n    { \"weekday\": 3, \"slot\": \"eve\", \"state\": \"maybe\" },\n    { \"weekday\": 6, \"slot\": \"am\", \"state\": \"busy\" }\n  ]\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/users/me/availability",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "users", "me", "availability"]
+            },
+            "description": "weekday: 0=Sunday..6=Saturday. slot: am|pm|eve. state: free|maybe|busy."
+          }
+        },
+        {
+          "name": "Get Group Overlap Heatmap",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/groups/{{group_id}}/overlap",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "groups", "{{group_id}}", "overlap"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Payments (Pro / Event Pass)",
+      "item": [
+        {
+          "name": "Get Settlement Summary",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/events/{{event_id}}/costs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "events", "{{event_id}}", "costs"]
+            },
+            "description": "Requires the event to be Pro-unlocked (group owner is Pro, or a valid Event Pass is bound to this event)."
+          }
+        },
+        {
+          "name": "Mark Member Paid",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paid\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/events/{{event_id}}/costs/{{membership_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "events", "{{event_id}}", "costs", "{{membership_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Stats (Pro)",
+      "item": [
+        {
+          "name": "Get Group Stats (month)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/groups/{{group_id}}/stats?period=month",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "groups", "{{group_id}}", "stats"],
+              "query": [{ "key": "period", "value": "month" }]
+            }
+          }
+        },
+        {
+          "name": "Get Group Stats (all-time)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/groups/{{group_id}}/stats?period=all",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "groups", "{{group_id}}", "stats"],
+              "query": [{ "key": "period", "value": "all" }]
+            }
+          }
+        },
+        {
+          "name": "Get Shareable Stats Card",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/groups/{{group_id}}/stats/share",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "groups", "{{group_id}}", "stats", "share"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "11. Notifications",
+      "item": [
+        {
+          "name": "Register Push Device",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "  pm.environment.set('push_device_row_id', pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"apns_token\": \"fake-apns-token-for-testing\",\n  \"device_id\": \"{{device_id}}\",\n  \"environment\": \"sandbox\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/push/devices",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "push", "devices"]
+            }
+          }
+        },
+        {
+          "name": "Remove Push Device",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/v1/push/devices/{{push_device_row_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "push", "devices", "{{push_device_row_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Notification Preferences",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/users/me/notification-preferences",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "users", "me", "notification-preferences"]
+            }
+          }
+        },
+        {
+          "name": "Update Notification Preferences",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rsvp_changes\": true,\n  \"day_before_nudge\": true,\n  \"quiet_start\": \"22:00\",\n  \"quiet_end\": \"08:00\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/users/me/notification-preferences",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "users", "me", "notification-preferences"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "12. Billing",
+      "item": [
+        {
+          "name": "Verify StoreKit Transaction",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"signed_transaction\": \"<paste a real StoreKit 2 JWS Transaction.jwsRepresentation here>\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/api/v1/billing/verify", "host": ["{{base_url}}"], "path": ["api", "v1", "billing", "verify"] },
+            "description": "Requires a real signed transaction from a StoreKit sandbox purchase — the server verifies the x5c certificate chain against Apple's root of trust."
+          }
+        },
+        {
+          "name": "Get Entitlements",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/v1/billing/entitlements", "host": ["{{base_url}}"], "path": ["api", "v1", "billing", "entitlements"] }
+          }
+        },
+        {
+          "name": "Redeem Event Pass",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transaction_id\": \"{{transaction_id}}\",\n  \"event_id\": \"{{event_id}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/billing/event-pass/redeem",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "billing", "event-pass", "redeem"]
+            }
+          }
+        },
+        {
+          "name": "Apple Server Notification (webhook)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"signedPayload\": \"<paste a real App Store Server Notification v2 signedPayload JWS here>\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/billing/webhooks/apple",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "billing", "webhooks", "apple"]
+            },
+            "description": "Called directly by Apple in production — no bearer auth, the JWS signature is the authentication. Idempotent by notificationUUID."
+          }
+        }
+      ]
+    },
+    {
+      "name": "13. Web (Tokenless RSVP)",
+      "item": [
+        {
+          "name": "Get Public Event Page",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/w/{{share_slug}}",
+              "host": ["{{base_url}}"],
+              "path": ["w", "{{share_slug}}"]
+            },
+            "description": "NOT under /api/v1 — this is the public mobile web RSVP page endpoint. Returns event details + a short-lived realtime_token for the Socket.IO room."
+          }
+        },
+        {
+          "name": "Submit Public RSVP",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  pm.environment.set('member_token', pm.response.json().member_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jordan\",\n  \"response\": \"going\",\n  \"guest_count\": 0\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/events/{{share_slug}}/rsvp",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "events", "{{share_slug}}", "rsvp"]
+            },
+            "description": "First response creates a tokenless membership and returns member_token (also set as an httpOnly cookie for real browsers). Send it back as `member_token` in the body on the same person's next RSVP to update rather than create a new one."
+          }
+        },
+        {
+          "name": "Log Install Intent",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"member_token\": \"{{member_token}}\",\n  \"source\": \"web_rsvp\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/events/{{share_slug}}/install-intent",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "events", "{{share_slug}}", "install-intent"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "14. Widget",
+      "item": [
+        {
+          "name": "Get Next Event (widget payload)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/v1/widget/next", "host": ["{{base_url}}"], "path": ["api", "v1", "widget", "next"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "15. Support",
+      "item": [
+        {
+          "name": "Search Help Articles",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/support/articles?query=waitlist",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "support", "articles"],
+              "query": [{ "key": "query", "value": "waitlist" }]
+            }
+          }
+        },
+        {
+          "name": "Create Support Ticket",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"bug\",\n  \"subject\": \"RSVP count looks off\",\n  \"body\": \"After promoting a waitlisted member the going count didn't update.\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/api/v1/support/tickets", "host": ["{{base_url}}"], "path": ["api", "v1", "support", "tickets"] }
+          }
+        },
+        {
+          "name": "Create Feature Suggestion",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"Dark mode for the web RSVP page\",\n  \"body\": \"Would love a dark theme for the tokenless RSVP page.\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/support/feature-suggestions",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "support", "feature-suggestions"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "16. Analytics",
+      "item": [
+        {
+          "name": "Ingest Single Event",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"paywall_viewed\",\n  \"props\": { \"trigger_source\": \"second_group\" },\n  \"client_ts\": \"2026-07-23T12:00:00.000Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/api/v1/analytics/events", "host": ["{{base_url}}"], "path": ["api", "v1", "analytics", "events"] },
+            "description": "Works with or without a Bearer token — pass one to attribute the event to a user."
+          }
+        },
+        {
+          "name": "Ingest Batch",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"events\": [\n    { \"name\": \"app_open\", \"client_ts\": \"2026-07-23T12:00:00.000Z\" },\n    { \"name\": \"onboarding_step_1\", \"client_ts\": \"2026-07-23T12:00:05.000Z\" }\n  ]\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/analytics/events/batch",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "analytics", "events", "batch"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "17. Health",
+      "item": [
+        {
+          "name": "Liveness",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/healthz", "host": ["{{base_url}}"], "path": ["healthz"] }
+          }
+        },
+        {
+          "name": "Readiness",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/readyz", "host": ["{{base_url}}"], "path": ["readyz"] }
+          }
+        }
+      ]
+    }
+  ]
+}
