@@ -6,7 +6,13 @@
   },
   "auth": {
     "type": "bearer",
-    "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }]
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
   },
   "item": [
     {
@@ -15,17 +21,140 @@
         {
           "name": "Phone: Start Verification",
           "request": {
-            "auth": { "type": "noauth" },
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"phone_e164\": \"{{phone_e164}}\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
-            "url": { "raw": "{{base_url}}/api/v1/auth/phone/start", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "phone", "start"] },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/phone/start",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "phone",
+                "start"
+              ]
+            },
             "description": "Sends (logs, with the default console SMS provider) a 6-digit OTP. Check the API server log for `[DEV OTP] <phone> -> <code>` and paste the code into the `otp_code` environment variable before running Verify."
-          }
+          },
+          "response": [
+            {
+              "name": "Code sent",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"phone_e164\": \"{{phone_e164}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/auth/phone/start",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "phone",
+                    "start"
+                  ]
+                },
+                "description": "Sends (logs, with the default console SMS provider) a 6-digit OTP. Check the API server log for `[DEV OTP] <phone> -> <code>` and paste the code into the `otp_code` environment variable before running Verify."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"expires_in_seconds\": 600\n}"
+            },
+            {
+              "name": "Resend too soon",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"phone_e164\": \"{{phone_e164}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/auth/phone/start",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "phone",
+                    "start"
+                  ]
+                },
+                "description": "Sends (logs, with the default console SMS provider) a 6-digit OTP. Check the API server log for `[DEV OTP] <phone> -> <code>` and paste the code into the `otp_code` environment variable before running Verify."
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"rate_limited\",\n    \"message\": \"Please wait 24s before requesting another code.\"\n  },\n  \"request_id\": \"8a00405e-e531-4474-8d32-cede707cf6a1\"\n}"
+            }
+          ]
         },
         {
           "name": "Phone: Verify Code",
@@ -47,32 +176,275 @@
             }
           ],
           "request": {
-            "auth": { "type": "noauth" },
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"phone_e164\": \"{{phone_e164}}\",\n  \"code\": \"{{otp_code}}\",\n  \"device_id\": \"{{device_id}}\",\n  \"platform\": \"ios\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
-            "url": { "raw": "{{base_url}}/api/v1/auth/phone/verify", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "phone", "verify"] },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/phone/verify",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "phone",
+                "verify"
+              ]
+            },
             "description": "On success, auto-saves access_token/refresh_token/user_id for every other request in this collection."
-          }
+          },
+          "response": [
+            {
+              "name": "Verified — new user",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"phone_e164\": \"{{phone_e164}}\",\n  \"code\": \"{{otp_code}}\",\n  \"device_id\": \"{{device_id}}\",\n  \"platform\": \"ios\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/auth/phone/verify",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "phone",
+                    "verify"
+                  ]
+                },
+                "description": "On success, auto-saves access_token/refresh_token/user_id for every other request in this collection."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"user\": {\n    \"id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n    \"phone_e164\": \"+15551234567\",\n    \"apple_user_id\": null,\n    \"full_name\": \"Alex Organizer\",\n    \"avatar_url\": null,\n    \"email\": null,\n    \"locale\": \"en\",\n    \"time_zone\": \"America/New_York\",\n    \"is_pro\": false,\n    \"created_at\": \"2026-07-23T07:42:38.190Z\",\n    \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n    \"deleted_at\": null\n  },\n  \"is_new\": true,\n  \"tokens\": {\n    \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5ZDNmMWEy...\",\n    \"refresh_token\": \"62033ccb-3ad1-4854-8866-9f1702051255.GmqQVLcxf5bEivC6u7-mweoLtpOHBBymgWBxbub-YiJ0\",\n    \"expires_in\": 900\n  }\n}"
+            },
+            {
+              "name": "Incorrect code",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"phone_e164\": \"{{phone_e164}}\",\n  \"code\": \"{{otp_code}}\",\n  \"device_id\": \"{{device_id}}\",\n  \"platform\": \"ios\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/auth/phone/verify",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "phone",
+                    "verify"
+                  ]
+                },
+                "description": "On success, auto-saves access_token/refresh_token/user_id for every other request in this collection."
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"validation_error\",\n    \"message\": \"Incorrect code.\"\n  },\n  \"request_id\": \"8a00405e-e531-4474-8d32-cede707cf6a1\"\n}"
+            }
+          ]
         },
         {
           "name": "Sign in with Apple",
           "request": {
-            "auth": { "type": "noauth" },
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"identity_token\": \"<paste a real Apple identity_token here>\",\n  \"authorization_code\": \"<optional>\",\n  \"full_name\": \"Alex Organizer\",\n  \"device_id\": \"{{device_id}}\",\n  \"platform\": \"ios\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
-            "url": { "raw": "{{base_url}}/api/v1/auth/apple", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "apple"] },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/apple",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "apple"
+              ]
+            },
             "description": "Requires a real Sign in with Apple identity_token (from a device/simulator) — the server verifies it against Apple's live JWKS."
-          }
+          },
+          "response": [
+            {
+              "name": "Verified",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"identity_token\": \"<paste a real Apple identity_token here>\",\n  \"authorization_code\": \"<optional>\",\n  \"full_name\": \"Alex Organizer\",\n  \"device_id\": \"{{device_id}}\",\n  \"platform\": \"ios\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/auth/apple",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "apple"
+                  ]
+                },
+                "description": "Requires a real Sign in with Apple identity_token (from a device/simulator) — the server verifies it against Apple's live JWKS."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"user\": {\n    \"id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n    \"phone_e164\": null,\n    \"apple_user_id\": \"001234.abcd5678ef90.1234\",\n    \"full_name\": \"Alex Organizer\",\n    \"avatar_url\": null,\n    \"email\": \"alex@privaterelay.appleid.com\",\n    \"locale\": \"en\",\n    \"time_zone\": \"America/New_York\",\n    \"is_pro\": false,\n    \"created_at\": \"2026-07-23T07:42:38.190Z\",\n    \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n    \"deleted_at\": null\n  },\n  \"is_new\": true,\n  \"tokens\": {\n    \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5ZDNmMWEy...\",\n    \"refresh_token\": \"8f4b2a1c-6d3e-4f5a-9b0c-1d2e3f4a5b6c.h7T9kLmN2pQr4sVwXyZ\",\n    \"expires_in\": 900\n  }\n}"
+            },
+            {
+              "name": "Invalid identity token",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"identity_token\": \"<paste a real Apple identity_token here>\",\n  \"authorization_code\": \"<optional>\",\n  \"full_name\": \"Alex Organizer\",\n  \"device_id\": \"{{device_id}}\",\n  \"platform\": \"ios\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/auth/apple",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "apple"
+                  ]
+                },
+                "description": "Requires a real Sign in with Apple identity_token (from a device/simulator) — the server verifies it against Apple's live JWKS."
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"validation_error\",\n    \"message\": \"Invalid Apple identity token.\",\n    \"details\": {\n      \"reason\": \"signature verification failed\"\n    }\n  },\n  \"request_id\": \"8a00405e-e531-4474-8d32-cede707cf6a1\"\n}"
+            }
+          ]
         },
         {
           "name": "Refresh Tokens",
@@ -92,31 +464,222 @@
             }
           ],
           "request": {
-            "auth": { "type": "noauth" },
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"refresh_token\": \"{{refresh_token}}\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
-            "url": { "raw": "{{base_url}}/api/v1/auth/refresh", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "refresh"] },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/refresh",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "refresh"
+              ]
+            },
             "description": "Rotates the refresh token. Reusing an already-rotated token revokes every session for that user (theft detection)."
-          }
+          },
+          "response": [
+            {
+              "name": "Rotated",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"refresh_token\": \"{{refresh_token}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/auth/refresh",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "refresh"
+                  ]
+                },
+                "description": "Rotates the refresh token. Reusing an already-rotated token revokes every session for that user (theft detection)."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5ZDNmMWEy...\",\n  \"refresh_token\": \"1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d.newSecretValueGoesHere1234\",\n  \"expires_in\": 900\n}"
+            },
+            {
+              "name": "Reused / stolen token",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"refresh_token\": \"{{refresh_token}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/auth/refresh",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "refresh"
+                  ]
+                },
+                "description": "Rotates the refresh token. Reusing an already-rotated token revokes every session for that user (theft detection)."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"Refresh token has already been used. All sessions revoked.\"\n  },\n  \"request_id\": \"8a00405e-e531-4474-8d32-cede707cf6a1\"\n}"
+            }
+          ]
         },
         {
           "name": "Logout",
           "request": {
-            "auth": { "type": "noauth" },
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"refresh_token\": \"{{refresh_token}}\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
-            "url": { "raw": "{{base_url}}/api/v1/auth/logout", "host": ["{{base_url}}"], "path": ["api", "v1", "auth", "logout"] }
-          }
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Logged out",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"refresh_token\": \"{{refresh_token}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/auth/logout",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "logout"
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": ""
+            }
+          ]
         }
       ]
     },
@@ -127,29 +690,180 @@
           "name": "Get Me",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/api/v1/users/me", "host": ["{{base_url}}"], "path": ["api", "v1", "users", "me"] }
-          }
+            "url": {
+              "raw": "{{base_url}}/api/v1/users/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "me"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Free user",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/users/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "me"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"phone_e164\": \"+15551234567\",\n  \"apple_user_id\": null,\n  \"full_name\": \"Alex Organizer\",\n  \"avatar_url\": null,\n  \"email\": null,\n  \"locale\": \"en\",\n  \"time_zone\": \"America/New_York\",\n  \"is_pro\": false,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null,\n  \"counts\": {\n    \"owned_groups\": 1,\n    \"events_going\": 3\n  }\n}"
+            }
+          ]
         },
         {
           "name": "Update Me",
           "request": {
             "method": "PATCH",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"full_name\": \"Alex Organizer\",\n  \"locale\": \"en\",\n  \"time_zone\": \"America/New_York\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
-            "url": { "raw": "{{base_url}}/api/v1/users/me", "host": ["{{base_url}}"], "path": ["api", "v1", "users", "me"] }
-          }
+            "url": {
+              "raw": "{{base_url}}/api/v1/users/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "me"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Updated",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"full_name\": \"Alex Organizer\",\n  \"locale\": \"en\",\n  \"time_zone\": \"America/New_York\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/users/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "me"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"phone_e164\": \"+15551234567\",\n  \"apple_user_id\": null,\n  \"full_name\": \"Alex Organizer\",\n  \"avatar_url\": null,\n  \"email\": null,\n  \"locale\": \"en\",\n  \"time_zone\": \"America/New_York\",\n  \"is_pro\": false,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null\n}"
+            }
+          ]
         },
         {
           "name": "Delete Me",
           "request": {
             "method": "DELETE",
-            "url": { "raw": "{{base_url}}/api/v1/users/me", "host": ["{{base_url}}"], "path": ["api", "v1", "users", "me"] },
+            "url": {
+              "raw": "{{base_url}}/api/v1/users/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "me"
+              ]
+            },
             "description": "GDPR-style deletion: anonymizes PII, revokes sessions. Destructive — only run this against a throwaway test user."
-          }
+          },
+          "response": [
+            {
+              "name": "Deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/users/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "me"
+                  ]
+                },
+                "description": "GDPR-style deletion: anonymizes PII, revokes sessions. Destructive — only run this against a throwaway test user."
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": ""
+            }
+          ]
         }
       ]
     },
@@ -178,22 +892,171 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Sunday Football\",\n  \"activity_type\": \"football\",\n  \"emoji\": \"⚽️\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
-            "url": { "raw": "{{base_url}}/api/v1/groups", "host": ["{{base_url}}"], "path": ["api", "v1", "groups"] },
+            "url": {
+              "raw": "{{base_url}}/api/v1/groups",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "groups"
+              ]
+            },
             "description": "Free accounts may organize exactly one active group — a second call returns 403 requires_pro (paywall_trigger: second_group)."
-          }
+          },
+          "response": [
+            {
+              "name": "Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Sunday Football\",\n  \"activity_type\": \"football\",\n  \"emoji\": \"⚽️\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups"
+                  ]
+                },
+                "description": "Free accounts may organize exactly one active group — a second call returns 403 requires_pro (paywall_trigger: second_group)."
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"name\": \"Sunday Football\",\n  \"activity_type\": \"football\",\n  \"activity_label\": null,\n  \"emoji\": \"⚽️\",\n  \"photo_url\": null,\n  \"owner_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"default_time_zone\": \"America/New_York\",\n  \"invite_code\": \"QxwidSie5J\",\n  \"archived_at\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null,\n  \"memberships\": [\n    {\n      \"id\": \"42b49369-436f-4303-b243-423f4df404e9\",\n      \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n      \"user_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n      \"display_name\": \"Alex Organizer\",\n      \"role\": \"organizer\",\n      \"status\": \"active\",\n      \"joined_via\": \"app\",\n      \"avatar_url\": null,\n      \"member_token_id\": null,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "Second active group blocked",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Sunday Football\",\n  \"activity_type\": \"football\",\n  \"emoji\": \"⚽️\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups"
+                  ]
+                },
+                "description": "Free accounts may organize exactly one active group — a second call returns 403 requires_pro (paywall_trigger: second_group)."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"requires_pro\",\n    \"message\": \"Free accounts can organize one active group.\",\n    \"details\": {\n      \"paywall_trigger\": \"second_group\"\n    }\n  },\n  \"request_id\": \"8a00405e-e531-4474-8d32-cede707cf6a1\"\n}"
+            }
+          ]
         },
         {
           "name": "List My Groups",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/api/v1/groups", "host": ["{{base_url}}"], "path": ["api", "v1", "groups"] }
-          }
+            "url": {
+              "raw": "{{base_url}}/api/v1/groups",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "groups"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "My groups",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n    \"name\": \"Sunday Football\",\n    \"activity_type\": \"football\",\n    \"activity_label\": null,\n    \"emoji\": \"⚽️\",\n    \"photo_url\": null,\n    \"owner_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n    \"default_time_zone\": \"America/New_York\",\n    \"invite_code\": \"QxwidSie5J\",\n    \"archived_at\": null,\n    \"created_at\": \"2026-07-23T07:42:38.190Z\",\n    \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n    \"deleted_at\": null,\n    \"next_event\": {\n      \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n      \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n      \"title\": null,\n      \"activity_type\": \"football\",\n      \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n      \"time_zone\": \"UTC\",\n      \"duration_min\": 90,\n      \"location_name\": \"Riverside Pitch\",\n      \"location_address\": null,\n      \"lat\": null,\n      \"lng\": null,\n      \"notes\": null,\n      \"capacity\": 10,\n      \"min_players\": 2,\n      \"cost_per_person\": 500,\n      \"currency\": \"USD\",\n      \"waitlist_enabled\": true,\n      \"status\": \"open\",\n      \"recurring_series_id\": null,\n      \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n      \"share_slug\": \"CVij4Z6RC6TK\",\n      \"completed_at\": null,\n      \"cancelled_at\": null,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n      \"deleted_at\": null\n    }\n  }\n]"
+            }
+          ]
         },
         {
           "name": "Get Group Detail",
@@ -217,27 +1080,127 @@
             "method": "GET",
             "url": {
               "raw": "{{base_url}}/api/v1/groups/{{group_id}}",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "groups", "{{group_id}}"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "groups",
+                "{{group_id}}"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Detail",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups/{{group_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups",
+                    "{{group_id}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"name\": \"Sunday Football\",\n  \"activity_type\": \"football\",\n  \"activity_label\": null,\n  \"emoji\": \"⚽️\",\n  \"photo_url\": null,\n  \"owner_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"default_time_zone\": \"America/New_York\",\n  \"invite_code\": \"QxwidSie5J\",\n  \"archived_at\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null,\n  \"members\": [\n    {\n      \"id\": \"42b49369-436f-4303-b243-423f4df404e9\",\n      \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n      \"user_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n      \"display_name\": \"Alex Organizer\",\n      \"role\": \"organizer\",\n      \"status\": \"active\",\n      \"joined_via\": \"app\",\n      \"avatar_url\": null,\n      \"member_token_id\": null,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n    },\n    {\n      \"id\": \"ae5de9cf-8d9c-4b51-bfa7-8993e5e1be46\",\n      \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n      \"user_id\": \"b2a1c3d4-5e6f-4a7b-8c9d-0e1f2a3b4c5d\",\n      \"display_name\": \"Sam Friend\",\n      \"role\": \"member\",\n      \"status\": \"active\",\n      \"joined_via\": \"app\",\n      \"avatar_url\": null,\n      \"member_token_id\": null,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n    }\n  ],\n  \"upcoming_events\": [\n    {\n      \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n      \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n      \"title\": null,\n      \"activity_type\": \"football\",\n      \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n      \"time_zone\": \"UTC\",\n      \"duration_min\": 90,\n      \"location_name\": \"Riverside Pitch\",\n      \"location_address\": null,\n      \"lat\": null,\n      \"lng\": null,\n      \"notes\": null,\n      \"capacity\": 10,\n      \"min_players\": 2,\n      \"cost_per_person\": 500,\n      \"currency\": \"USD\",\n      \"waitlist_enabled\": true,\n      \"status\": \"open\",\n      \"recurring_series_id\": null,\n      \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n      \"share_slug\": \"CVij4Z6RC6TK\",\n      \"completed_at\": null,\n      \"cancelled_at\": null,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n      \"deleted_at\": null\n    }\n  ]\n}"
+            }
+          ]
         },
         {
           "name": "Update Group",
           "request": {
             "method": "PATCH",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Sunday Football (Renamed)\",\n  \"emoji\": \"🏈\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/api/v1/groups/{{group_id}}",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "groups", "{{group_id}}"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "groups",
+                "{{group_id}}"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Renamed",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Sunday Football (Renamed)\",\n  \"emoji\": \"🏈\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups/{{group_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups",
+                    "{{group_id}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"name\": \"Sunday Football (Renamed)\",\n  \"activity_type\": \"football\",\n  \"activity_label\": null,\n  \"emoji\": \"🏈\",\n  \"photo_url\": null,\n  \"owner_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"default_time_zone\": \"America/New_York\",\n  \"invite_code\": \"QxwidSie5J\",\n  \"archived_at\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null\n}"
+            }
+          ]
         },
         {
           "name": "Rotate Invite Link",
@@ -258,41 +1221,226 @@
             "method": "POST",
             "url": {
               "raw": "{{base_url}}/api/v1/groups/{{group_id}}/invite-link",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "groups", "{{group_id}}", "invite-link"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "groups",
+                "{{group_id}}",
+                "invite-link"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Rotated",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups/{{group_id}}/invite-link",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups",
+                    "{{group_id}}",
+                    "invite-link"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"invite_code\": \"Nq7pTzXk2R\",\n  \"invite_url\": \"whenwe://join/Nq7pTzXk2R\"\n}"
+            }
+          ]
         },
         {
           "name": "Join Preview (public)",
           "request": {
-            "auth": { "type": "noauth" },
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
             "url": {
               "raw": "{{base_url}}/api/v1/groups/join/{{invite_code}}",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "groups", "join", "{{invite_code}}"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "groups",
+                "join",
+                "{{invite_code}}"
+              ]
             },
             "description": "No auth required — the deep-link landing preview shown before installing the app."
-          }
+          },
+          "response": [
+            {
+              "name": "Preview",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups/join/{{invite_code}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups",
+                    "join",
+                    "{{invite_code}}"
+                  ]
+                },
+                "description": "No auth required — the deep-link landing preview shown before installing the app."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"name\": \"Sunday Football\",\n  \"emoji\": \"⚽️\",\n  \"activity_type\": \"football\",\n  \"member_count\": 4\n}"
+            },
+            {
+              "name": "Invite not found",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups/join/{{invite_code}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups",
+                    "join",
+                    "{{invite_code}}"
+                  ]
+                },
+                "description": "No auth required — the deep-link landing preview shown before installing the app."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"Group invite not found.\"\n  },\n  \"request_id\": \"8a00405e-e531-4474-8d32-cede707cf6a1\"\n}"
+            }
+          ]
         },
         {
           "name": "Add Member",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"display_name\": \"Jordan\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/api/v1/groups/{{group_id}}/members",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "groups", "{{group_id}}", "members"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "groups",
+                "{{group_id}}",
+                "members"
+              ]
             },
             "description": "Adds a name-only member with no account needed (organizer/co-organizer only)."
-          }
+          },
+          "response": [
+            {
+              "name": "Added",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"display_name\": \"Jordan\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups/{{group_id}}/members",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups",
+                    "{{group_id}}",
+                    "members"
+                  ]
+                },
+                "description": "Adds a name-only member with no account needed (organizer/co-organizer only)."
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"8b1c2d3e-4f5a-4b6c-7d8e-9f0a1b2c3d4e\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"user_id\": null,\n  \"display_name\": \"Jordan\",\n  \"role\": \"member\",\n  \"status\": \"active\",\n  \"joined_via\": \"app\",\n  \"avatar_url\": null,\n  \"member_token_id\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n}"
+            }
+          ]
         },
         {
           "name": "Remove Member",
@@ -300,28 +1448,184 @@
             "method": "DELETE",
             "url": {
               "raw": "{{base_url}}/api/v1/groups/{{group_id}}/members/{{membership_id}}",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "groups", "{{group_id}}", "members", "{{membership_id}}"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "groups",
+                "{{group_id}}",
+                "members",
+                "{{membership_id}}"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Removed",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups/{{group_id}}/members/{{membership_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups",
+                    "{{group_id}}",
+                    "members",
+                    "{{membership_id}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": ""
+            }
+          ]
         },
         {
           "name": "Claim Membership",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"member_token\": \"{{member_token}}\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/api/v1/groups/{{group_id}}/members/claim",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "groups", "{{group_id}}", "members", "claim"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "groups",
+                "{{group_id}}",
+                "members",
+                "claim"
+              ]
             },
             "description": "Links the *currently authenticated* user to an existing tokenless membership. Run 'Web → Submit Public RSVP' first to populate {{member_token}}, then switch access_token to a different (newly authenticated) user before calling this."
-          }
+          },
+          "response": [
+            {
+              "name": "Claimed",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"member_token\": \"{{member_token}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups/{{group_id}}/members/claim",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups",
+                    "{{group_id}}",
+                    "members",
+                    "claim"
+                  ]
+                },
+                "description": "Links the *currently authenticated* user to an existing tokenless membership. Run 'Web → Submit Public RSVP' first to populate {{member_token}}, then switch access_token to a different (newly authenticated) user before calling this."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"8b1c2d3e-4f5a-4b6c-7d8e-9f0a1b2c3d4e\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"user_id\": \"b2a1c3d4-5e6f-4a7b-8c9d-0e1f2a3b4c5d\",\n  \"display_name\": \"Jordan\",\n  \"role\": \"member\",\n  \"status\": \"active\",\n  \"joined_via\": \"app\",\n  \"avatar_url\": null,\n  \"member_token_id\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n}"
+            },
+            {
+              "name": "Already claimed",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"member_token\": \"{{member_token}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups/{{group_id}}/members/claim",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups",
+                    "{{group_id}}",
+                    "members",
+                    "claim"
+                  ]
+                },
+                "description": "Links the *currently authenticated* user to an existing tokenless membership. Run 'Web → Submit Public RSVP' first to populate {{member_token}}, then switch access_token to a different (newly authenticated) user before calling this."
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"already_claimed\",\n    \"message\": \"This membership already belongs to an account.\"\n  },\n  \"request_id\": \"8a00405e-e531-4474-8d32-cede707cf6a1\"\n}"
+            }
+          ]
         }
       ]
     },
@@ -347,19 +1651,130 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"cost_per_person\": 500,\n  \"currency\": \"USD\",\n  \"waitlist_enabled\": true\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/api/v1/groups/{{group_id}}/events",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "groups", "{{group_id}}", "events"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "groups",
+                "{{group_id}}",
+                "events"
+              ]
             },
             "description": "Returns the event plus a share_card payload (share_url points at the tokenless /w/:share_slug page). Bump `starts_at` to a future date before running."
-          }
+          },
+          "response": [
+            {
+              "name": "Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"cost_per_person\": 500,\n  \"currency\": \"USD\",\n  \"waitlist_enabled\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups/{{group_id}}/events",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups",
+                    "{{group_id}}",
+                    "events"
+                  ]
+                },
+                "description": "Returns the event plus a share_card payload (share_url points at the tokenless /w/:share_slug page). Bump `starts_at` to a future date before running."
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"title\": null,\n  \"activity_type\": \"football\",\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"location_address\": null,\n  \"lat\": null,\n  \"lng\": null,\n  \"notes\": null,\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"cost_per_person\": 500,\n  \"currency\": \"USD\",\n  \"waitlist_enabled\": true,\n  \"status\": \"open\",\n  \"recurring_series_id\": null,\n  \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"share_slug\": \"CVij4Z6RC6TK\",\n  \"completed_at\": null,\n  \"cancelled_at\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null,\n  \"share_card\": {\n    \"title\": null,\n    \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n    \"location_name\": \"Riverside Pitch\",\n    \"deep_link\": \"whenwe://event/c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n    \"share_url\": \"http://localhost:3000/w/CVij4Z6RC6TK\",\n    \"og_image_url\": \"http://localhost:3000/og/event/CVij4Z6RC6TK.png\"\n  }\n}"
+            },
+            {
+              "name": "Created — repeat-event nudge",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"cost_per_person\": 500,\n  \"currency\": \"USD\",\n  \"waitlist_enabled\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups/{{group_id}}/events",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups",
+                    "{{group_id}}",
+                    "events"
+                  ]
+                },
+                "description": "Returns the event plus a share_card payload (share_url points at the tokenless /w/:share_slug page). Bump `starts_at` to a future date before running."
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"title\": null,\n  \"activity_type\": \"football\",\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"location_address\": null,\n  \"lat\": null,\n  \"lng\": null,\n  \"notes\": null,\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"cost_per_person\": 500,\n  \"currency\": \"USD\",\n  \"waitlist_enabled\": true,\n  \"status\": \"open\",\n  \"recurring_series_id\": null,\n  \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"share_slug\": \"CVij4Z6RC6TK\",\n  \"completed_at\": null,\n  \"cancelled_at\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null,\n  \"share_card\": {\n    \"title\": null,\n    \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n    \"location_name\": \"Riverside Pitch\",\n    \"deep_link\": \"whenwe://event/c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n    \"share_url\": \"http://localhost:3000/w/CVij4Z6RC6TK\",\n    \"og_image_url\": \"http://localhost:3000/og/event/CVij4Z6RC6TK.png\"\n  },\n  \"paywall_trigger\": \"repeat_event\",\n  \"suggest_recurring\": true\n}"
+            }
+          ]
         },
         {
           "name": "List Upcoming Events",
@@ -367,11 +1782,58 @@
             "method": "GET",
             "url": {
               "raw": "{{base_url}}/api/v1/events?limit=20",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "events"],
-              "query": [{ "key": "limit", "value": "20" }]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "events"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Upcoming",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/events?limit=20",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "events"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n      \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n      \"title\": null,\n      \"activity_type\": \"football\",\n      \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n      \"time_zone\": \"UTC\",\n      \"duration_min\": 90,\n      \"location_name\": \"Riverside Pitch\",\n      \"location_address\": null,\n      \"lat\": null,\n      \"lng\": null,\n      \"notes\": null,\n      \"capacity\": 10,\n      \"min_players\": 2,\n      \"cost_per_person\": 500,\n      \"currency\": \"USD\",\n      \"waitlist_enabled\": true,\n      \"status\": \"open\",\n      \"recurring_series_id\": null,\n      \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n      \"share_slug\": \"CVij4Z6RC6TK\",\n      \"completed_at\": null,\n      \"cancelled_at\": null,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n      \"deleted_at\": null\n    }\n  ],\n  \"next_cursor\": null\n}"
+            }
+          ]
         },
         {
           "name": "Get Event",
@@ -379,28 +1841,129 @@
             "method": "GET",
             "url": {
               "raw": "{{base_url}}/api/v1/events/{{event_id}}",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "events", "{{event_id}}"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "events",
+                "{{event_id}}"
+              ]
             },
             "description": "Live RSVP breakdown + status (open/confirmed/cancelled/completed)."
-          }
+          },
+          "response": [
+            {
+              "name": "Confirmed event",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/events/{{event_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "events",
+                    "{{event_id}}"
+                  ]
+                },
+                "description": "Live RSVP breakdown + status (open/confirmed/cancelled/completed)."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"title\": null,\n  \"activity_type\": \"football\",\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"location_address\": null,\n  \"lat\": null,\n  \"lng\": null,\n  \"notes\": null,\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"cost_per_person\": 500,\n  \"currency\": \"USD\",\n  \"waitlist_enabled\": true,\n  \"status\": \"confirmed\",\n  \"recurring_series_id\": null,\n  \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"share_slug\": \"CVij4Z6RC6TK\",\n  \"completed_at\": null,\n  \"cancelled_at\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null,\n  \"counts\": {\n    \"going\": 2,\n    \"maybe\": 0,\n    \"not_going\": 0,\n    \"waiting\": 0\n  },\n  \"rsvps\": [\n    {\n      \"id\": \"2e4bcd67-d9dc-4bc9-80b3-e600ef98da25\",\n      \"event_id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n      \"membership_id\": \"ae5de9cf-8d9c-4b51-bfa7-8993e5e1be46\",\n      \"response\": \"going\",\n      \"responded_at\": \"2026-07-23T07:42:38.190Z\",\n      \"source\": \"app\",\n      \"guest_count\": 0,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n    },\n    {\n      \"id\": \"693ac6d0-8331-4541-821a-d5d6bb27cbc6\",\n      \"event_id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n      \"membership_id\": \"81bbc23e-f24f-4444-9dde-e6d6e90852dc\",\n      \"response\": \"going\",\n      \"responded_at\": \"2026-07-23T07:42:38.190Z\",\n      \"source\": \"app\",\n      \"guest_count\": 0,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n    }\n  ],\n  \"costs_visible\": false,\n  \"share_card\": {\n    \"title\": null,\n    \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n    \"location_name\": \"Riverside Pitch\",\n    \"deep_link\": \"whenwe://event/c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n    \"share_url\": \"http://localhost:3000/w/CVij4Z6RC6TK\",\n    \"og_image_url\": \"http://localhost:3000/og/event/CVij4Z6RC6TK.png\"\n  }\n}"
+            }
+          ]
         },
         {
           "name": "Update Event",
           "request": {
             "method": "PATCH",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"location_name\": \"Riverside Pitch (Field 2)\",\n  \"notes\": \"Bring both jerseys\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/api/v1/events/{{event_id}}",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "events", "{{event_id}}"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "events",
+                "{{event_id}}"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Updated",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"location_name\": \"Riverside Pitch (Field 2)\",\n  \"notes\": \"Bring both jerseys\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/events/{{event_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "events",
+                    "{{event_id}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"title\": null,\n  \"activity_type\": \"football\",\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch (Field 2)\",\n  \"location_address\": null,\n  \"lat\": null,\n  \"lng\": null,\n  \"notes\": \"Bring both jerseys\",\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"cost_per_person\": 500,\n  \"currency\": \"USD\",\n  \"waitlist_enabled\": true,\n  \"status\": \"open\",\n  \"recurring_series_id\": null,\n  \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"share_slug\": \"CVij4Z6RC6TK\",\n  \"completed_at\": null,\n  \"cancelled_at\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null\n}"
+            }
+          ]
         },
         {
           "name": "Cancel Event",
@@ -408,10 +1971,50 @@
             "method": "POST",
             "url": {
               "raw": "{{base_url}}/api/v1/events/{{event_id}}/cancel",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "events", "{{event_id}}", "cancel"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "events",
+                "{{event_id}}",
+                "cancel"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Cancelled",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/events/{{event_id}}/cancel",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "events",
+                    "{{event_id}}",
+                    "cancel"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"title\": null,\n  \"activity_type\": \"football\",\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"location_address\": null,\n  \"lat\": null,\n  \"lng\": null,\n  \"notes\": null,\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"cost_per_person\": 500,\n  \"currency\": \"USD\",\n  \"waitlist_enabled\": true,\n  \"status\": \"cancelled\",\n  \"recurring_series_id\": null,\n  \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"share_slug\": \"CVij4Z6RC6TK\",\n  \"completed_at\": null,\n  \"cancelled_at\": \"2026-07-23T07:42:38.190Z\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null\n}"
+            }
+          ]
         },
         {
           "name": "Complete Event",
@@ -419,10 +2022,50 @@
             "method": "POST",
             "url": {
               "raw": "{{base_url}}/api/v1/events/{{event_id}}/complete",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "events", "{{event_id}}", "complete"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "events",
+                "{{event_id}}",
+                "complete"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Completed",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/events/{{event_id}}/complete",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "events",
+                    "{{event_id}}",
+                    "complete"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"title\": null,\n  \"activity_type\": \"football\",\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"location_address\": null,\n  \"lat\": null,\n  \"lng\": null,\n  \"notes\": null,\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"cost_per_person\": 500,\n  \"currency\": \"USD\",\n  \"waitlist_enabled\": true,\n  \"status\": \"completed\",\n  \"recurring_series_id\": null,\n  \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"share_slug\": \"CVij4Z6RC6TK\",\n  \"completed_at\": \"2026-07-23T07:42:38.190Z\",\n  \"cancelled_at\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null\n}"
+            }
+          ]
         }
       ]
     },
@@ -433,53 +2076,246 @@
           "name": "RSVP Going",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"response\": \"going\",\n  \"guest_count\": 0\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/api/v1/events/{{event_id}}/rsvp",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "events", "{{event_id}}", "rsvp"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "events",
+                "{{event_id}}",
+                "rsvp"
+              ]
             },
             "description": "Requires the current user to already be a member of the event's group (they upsert their own membership's RSVP)."
-          }
+          },
+          "response": [
+            {
+              "name": "Going",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"response\": \"going\",\n  \"guest_count\": 0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/events/{{event_id}}/rsvp",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "events",
+                    "{{event_id}}",
+                    "rsvp"
+                  ]
+                },
+                "description": "Requires the current user to already be a member of the event's group (they upsert their own membership's RSVP)."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"2e4bcd67-d9dc-4bc9-80b3-e600ef98da25\",\n  \"event_id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"membership_id\": \"ae5de9cf-8d9c-4b51-bfa7-8993e5e1be46\",\n  \"response\": \"going\",\n  \"responded_at\": \"2026-07-23T07:42:38.190Z\",\n  \"source\": \"app\",\n  \"guest_count\": 0,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n}"
+            }
+          ]
         },
         {
           "name": "RSVP Maybe",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"response\": \"maybe\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/api/v1/events/{{event_id}}/rsvp",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "events", "{{event_id}}", "rsvp"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "events",
+                "{{event_id}}",
+                "rsvp"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Maybe",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"response\": \"maybe\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/events/{{event_id}}/rsvp",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "events",
+                    "{{event_id}}",
+                    "rsvp"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"2e4bcd67-d9dc-4bc9-80b3-e600ef98da25\",\n  \"event_id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"membership_id\": \"ae5de9cf-8d9c-4b51-bfa7-8993e5e1be46\",\n  \"response\": \"maybe\",\n  \"responded_at\": \"2026-07-23T07:42:38.190Z\",\n  \"source\": \"app\",\n  \"guest_count\": 0,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n}"
+            }
+          ]
         },
         {
           "name": "RSVP Not Going",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"response\": \"not_going\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/api/v1/events/{{event_id}}/rsvp",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "events", "{{event_id}}", "rsvp"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "events",
+                "{{event_id}}",
+                "rsvp"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Not going",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"response\": \"not_going\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/events/{{event_id}}/rsvp",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "events",
+                    "{{event_id}}",
+                    "rsvp"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"2e4bcd67-d9dc-4bc9-80b3-e600ef98da25\",\n  \"event_id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"membership_id\": \"ae5de9cf-8d9c-4b51-bfa7-8993e5e1be46\",\n  \"response\": \"not_going\",\n  \"responded_at\": \"2026-07-23T07:42:38.190Z\",\n  \"source\": \"app\",\n  \"guest_count\": 0,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n}"
+            }
+          ]
         }
       ]
     },
@@ -492,10 +2328,50 @@
             "method": "GET",
             "url": {
               "raw": "{{base_url}}/api/v1/events/{{event_id}}/waitlist",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "events", "{{event_id}}", "waitlist"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "events",
+                "{{event_id}}",
+                "waitlist"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Waiting members",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/events/{{event_id}}/waitlist",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "events",
+                    "{{event_id}}",
+                    "waitlist"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": \"3c4d5e6f-7a8b-4c9d-0e1f-2a3b4c5d6e7f\",\n    \"event_id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n    \"membership_id\": \"ae5de9cf-8d9c-4b51-bfa7-8993e5e1be46\",\n    \"position\": 1,\n    \"state\": \"waiting\",\n    \"promoted_at\": null,\n    \"created_at\": \"2026-07-23T07:42:38.190Z\",\n    \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n    \"membership\": {\n      \"id\": \"ae5de9cf-8d9c-4b51-bfa7-8993e5e1be46\",\n      \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n      \"user_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n      \"display_name\": \"Sam Friend\",\n      \"role\": \"organizer\",\n      \"status\": \"active\",\n      \"joined_via\": \"app\",\n      \"avatar_url\": null,\n      \"member_token_id\": null,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n    }\n  }\n]"
+            }
+          ]
         },
         {
           "name": "Promote Next Waiting",
@@ -503,11 +2379,86 @@
             "method": "POST",
             "url": {
               "raw": "{{base_url}}/api/v1/events/{{event_id}}/waitlist/promote",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "events", "{{event_id}}", "waitlist", "promote"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "events",
+                "{{event_id}}",
+                "waitlist",
+                "promote"
+              ]
             },
             "description": "Manual override — normally auto-promotion handles this when a `going` RSVP frees a capacity slot."
-          }
+          },
+          "response": [
+            {
+              "name": "Promoted one",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/events/{{event_id}}/waitlist/promote",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "events",
+                    "{{event_id}}",
+                    "waitlist",
+                    "promote"
+                  ]
+                },
+                "description": "Manual override — normally auto-promotion handles this when a `going` RSVP frees a capacity slot."
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": \"3c4d5e6f-7a8b-4c9d-0e1f-2a3b4c5d6e7f\",\n    \"event_id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n    \"membership_id\": \"ae5de9cf-8d9c-4b51-bfa7-8993e5e1be46\",\n    \"position\": 1,\n    \"state\": \"promoted\",\n    \"promoted_at\": \"2026-07-23T07:42:38.190Z\",\n    \"created_at\": \"2026-07-23T07:42:38.190Z\",\n    \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n  }\n]"
+            },
+            {
+              "name": "Nobody waiting",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/events/{{event_id}}/waitlist/promote",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "events",
+                    "{{event_id}}",
+                    "waitlist",
+                    "promote"
+                  ]
+                },
+                "description": "Manual override — normally auto-promotion handles this when a `going` RSVP frees a capacity slot."
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[]"
+            }
+          ]
         }
       ]
     },
@@ -531,19 +2482,130 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"weekdays\": [1],\n  \"time\": \"20:00\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"ask_offset\": \"3d\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"cost_per_person\": 500,\n    \"currency\": \"USD\",\n    \"waitlist_enabled\": true\n  }\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/api/v1/groups/{{group_id}}/recurring",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "groups", "{{group_id}}", "recurring"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "groups",
+                "{{group_id}}",
+                "recurring"
+              ]
             },
             "description": "Pro-only — free accounts get 403 requires_pro (paywall_trigger: recurring). Verify a StoreKit transaction via Billing → Verify Transaction first, or insert a Subscription row directly for local testing."
-          }
+          },
+          "response": [
+            {
+              "name": "Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"weekdays\": [1],\n  \"time\": \"20:00\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"ask_offset\": \"3d\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"cost_per_person\": 500,\n    \"currency\": \"USD\",\n    \"waitlist_enabled\": true\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups/{{group_id}}/recurring",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups",
+                    "{{group_id}}",
+                    "recurring"
+                  ]
+                },
+                "description": "Pro-only — free accounts get 403 requires_pro (paywall_trigger: recurring). Verify a StoreKit transaction via Billing → Verify Transaction first, or insert a Subscription row directly for local testing."
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"7f0a5c2e-1234-4abc-9def-0987654321ab\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"rrule\": null,\n  \"weekdays\": [\n    1\n  ],\n  \"time\": \"20:00\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"cost_per_person\": 500,\n    \"currency\": \"USD\",\n    \"waitlist_enabled\": true\n  },\n  \"ask_offset\": \"3d\",\n  \"active\": true,\n  \"next_run_at\": \"2026-07-27T20:00:00.000Z\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"preview_dates\": [\n    \"2026-07-27T20:00:00.000Z\",\n    \"2026-08-03T20:00:00.000Z\",\n    \"2026-08-10T20:00:00.000Z\"\n  ]\n}"
+            },
+            {
+              "name": "Free tier blocked",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"weekdays\": [1],\n  \"time\": \"20:00\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"ask_offset\": \"3d\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"cost_per_person\": 500,\n    \"currency\": \"USD\",\n    \"waitlist_enabled\": true\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups/{{group_id}}/recurring",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups",
+                    "{{group_id}}",
+                    "recurring"
+                  ]
+                },
+                "description": "Pro-only — free accounts get 403 requires_pro (paywall_trigger: recurring). Verify a StoreKit transaction via Billing → Verify Transaction first, or insert a Subscription row directly for local testing."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"requires_pro\",\n    \"message\": \"This feature requires WhenWe Pro.\",\n    \"details\": {\n      \"paywall_trigger\": \"recurring\"\n    }\n  },\n  \"request_id\": \"8a00405e-e531-4474-8d32-cede707cf6a1\"\n}"
+            }
+          ]
         },
         {
           "name": "Get Recurring Series",
@@ -551,27 +2613,127 @@
             "method": "GET",
             "url": {
               "raw": "{{base_url}}/api/v1/recurring/{{recurring_id}}",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "recurring", "{{recurring_id}}"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "recurring",
+                "{{recurring_id}}"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Series",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/recurring/{{recurring_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "recurring",
+                    "{{recurring_id}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"7f0a5c2e-1234-4abc-9def-0987654321ab\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"rrule\": null,\n  \"weekdays\": [\n    1\n  ],\n  \"time\": \"20:00\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"cost_per_person\": 500,\n    \"currency\": \"USD\",\n    \"waitlist_enabled\": true\n  },\n  \"ask_offset\": \"3d\",\n  \"active\": true,\n  \"next_run_at\": \"2026-07-27T20:00:00.000Z\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"preview_dates\": [\n    \"2026-07-27T20:00:00.000Z\",\n    \"2026-08-03T20:00:00.000Z\",\n    \"2026-08-10T20:00:00.000Z\"\n  ]\n}"
+            }
+          ]
         },
         {
           "name": "Update Recurring Series",
           "request": {
             "method": "PATCH",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"time\": \"19:30\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/api/v1/recurring/{{recurring_id}}",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "recurring", "{{recurring_id}}"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "recurring",
+                "{{recurring_id}}"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Updated",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"time\": \"19:30\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/recurring/{{recurring_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "recurring",
+                    "{{recurring_id}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"7f0a5c2e-1234-4abc-9def-0987654321ab\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"rrule\": null,\n  \"weekdays\": [\n    1\n  ],\n  \"time\": \"19:30\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"cost_per_person\": 500,\n    \"currency\": \"USD\",\n    \"waitlist_enabled\": true\n  },\n  \"ask_offset\": \"3d\",\n  \"active\": true,\n  \"next_run_at\": \"2026-07-27T19:30:00.000Z\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n}"
+            }
+          ]
         },
         {
           "name": "Stop Recurring Series",
@@ -579,10 +2741,48 @@
             "method": "DELETE",
             "url": {
               "raw": "{{base_url}}/api/v1/recurring/{{recurring_id}}",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "recurring", "{{recurring_id}}"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "recurring",
+                "{{recurring_id}}"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Stopped",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/recurring/{{recurring_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "recurring",
+                    "{{recurring_id}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"7f0a5c2e-1234-4abc-9def-0987654321ab\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"rrule\": null,\n  \"weekdays\": [\n    1\n  ],\n  \"time\": \"20:00\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"cost_per_person\": 500,\n    \"currency\": \"USD\",\n    \"waitlist_enabled\": true\n  },\n  \"ask_offset\": \"3d\",\n  \"active\": false,\n  \"next_run_at\": \"2026-07-27T20:00:00.000Z\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n}"
+            }
+          ]
         }
       ]
     },
@@ -595,28 +2795,133 @@
             "method": "GET",
             "url": {
               "raw": "{{base_url}}/api/v1/users/me/availability",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "users", "me", "availability"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "me",
+                "availability"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Weekly grid",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/users/me/availability",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "me",
+                    "availability"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"weekday\": 0,\n    \"slot\": \"am\",\n    \"state\": \"free\"\n  },\n  {\n    \"weekday\": 0,\n    \"slot\": \"pm\",\n    \"state\": \"free\"\n  },\n  {\n    \"weekday\": 0,\n    \"slot\": \"eve\",\n    \"state\": \"busy\"\n  },\n  {\n    \"weekday\": 1,\n    \"slot\": \"am\",\n    \"state\": \"free\"\n  },\n  {\n    \"weekday\": 1,\n    \"slot\": \"pm\",\n    \"state\": \"free\"\n  },\n  {\n    \"weekday\": 1,\n    \"slot\": \"eve\",\n    \"state\": \"free\"\n  },\n  {\n    \"weekday\": 2,\n    \"slot\": \"am\",\n    \"state\": \"free\"\n  },\n  {\n    \"weekday\": 2,\n    \"slot\": \"pm\",\n    \"state\": \"free\"\n  },\n  {\n    \"weekday\": 2,\n    \"slot\": \"eve\",\n    \"state\": \"maybe\"\n  }\n]"
+            }
+          ]
         },
         {
           "name": "Update My Availability",
           "request": {
             "method": "PUT",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"entries\": [\n    { \"weekday\": 1, \"slot\": \"eve\", \"state\": \"free\" },\n    { \"weekday\": 3, \"slot\": \"eve\", \"state\": \"maybe\" },\n    { \"weekday\": 6, \"slot\": \"am\", \"state\": \"busy\" }\n  ]\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/api/v1/users/me/availability",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "users", "me", "availability"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "me",
+                "availability"
+              ]
             },
             "description": "weekday: 0=Sunday..6=Saturday. slot: am|pm|eve. state: free|maybe|busy."
-          }
+          },
+          "response": [
+            {
+              "name": "Saved",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"entries\": [\n    { \"weekday\": 1, \"slot\": \"eve\", \"state\": \"free\" },\n    { \"weekday\": 3, \"slot\": \"eve\", \"state\": \"maybe\" },\n    { \"weekday\": 6, \"slot\": \"am\", \"state\": \"busy\" }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/users/me/availability",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "me",
+                    "availability"
+                  ]
+                },
+                "description": "weekday: 0=Sunday..6=Saturday. slot: am|pm|eve. state: free|maybe|busy."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"weekday\": 1,\n    \"slot\": \"eve\",\n    \"state\": \"free\"\n  },\n  {\n    \"weekday\": 3,\n    \"slot\": \"eve\",\n    \"state\": \"maybe\"\n  },\n  {\n    \"weekday\": 6,\n    \"slot\": \"am\",\n    \"state\": \"busy\"\n  }\n]"
+            }
+          ]
         },
         {
           "name": "Get Group Overlap Heatmap",
@@ -624,10 +2929,50 @@
             "method": "GET",
             "url": {
               "raw": "{{base_url}}/api/v1/groups/{{group_id}}/overlap",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "groups", "{{group_id}}", "overlap"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "groups",
+                "{{group_id}}",
+                "overlap"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Heatmap",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups/{{group_id}}/overlap",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups",
+                    "{{group_id}}",
+                    "overlap"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"weekday\": 1,\n    \"slot\": \"eve\",\n    \"free_count\": 3,\n    \"maybe_count\": 1,\n    \"free_members\": [\n      \"Alex Organizer\",\n      \"Sam Friend\",\n      \"Jordan\"\n    ],\n    \"maybe_members\": [\n      \"Taylor\"\n    ]\n  },\n  {\n    \"weekday\": 3,\n    \"slot\": \"eve\",\n    \"free_count\": 1,\n    \"maybe_count\": 2,\n    \"free_members\": [\n      \"Alex Organizer\"\n    ],\n    \"maybe_members\": [\n      \"Sam Friend\",\n      \"Jordan\"\n    ]\n  }\n]"
+            }
+          ]
         }
       ]
     },
@@ -640,28 +2985,166 @@
             "method": "GET",
             "url": {
               "raw": "{{base_url}}/api/v1/events/{{event_id}}/costs",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "events", "{{event_id}}", "costs"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "events",
+                "{{event_id}}",
+                "costs"
+              ]
             },
             "description": "Requires the event to be Pro-unlocked (group owner is Pro, or a valid Event Pass is bound to this event)."
-          }
+          },
+          "response": [
+            {
+              "name": "Settlement",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/events/{{event_id}}/costs",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "events",
+                    "{{event_id}}",
+                    "costs"
+                  ]
+                },
+                "description": "Requires the event to be Pro-unlocked (group owner is Pro, or a valid Event Pass is bound to this event)."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"event_id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"currency\": \"USD\",\n  \"expected_total\": 1000,\n  \"collected_total\": 500,\n  \"outstanding_total\": 500,\n  \"members\": [\n    {\n      \"membership_id\": \"42b49369-436f-4303-b243-423f4df404e9\",\n      \"display_name\": \"Alex Organizer\",\n      \"amount\": 500,\n      \"currency\": \"USD\",\n      \"paid\": true,\n      \"paid_at\": \"2026-07-23T07:42:38.190Z\"\n    },\n    {\n      \"membership_id\": \"ae5de9cf-8d9c-4b51-bfa7-8993e5e1be46\",\n      \"display_name\": \"Sam Friend\",\n      \"amount\": 500,\n      \"currency\": \"USD\",\n      \"paid\": false,\n      \"paid_at\": null\n    }\n  ]\n}"
+            },
+            {
+              "name": "Event not unlocked",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/events/{{event_id}}/costs",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "events",
+                    "{{event_id}}",
+                    "costs"
+                  ]
+                },
+                "description": "Requires the event to be Pro-unlocked (group owner is Pro, or a valid Event Pass is bound to this event)."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"requires_pro\",\n    \"message\": \"This event needs an Event Pass or a Pro organizer.\",\n    \"details\": {\n      \"paywall_trigger\": \"premium_action\"\n    }\n  },\n  \"request_id\": \"8a00405e-e531-4474-8d32-cede707cf6a1\"\n}"
+            }
+          ]
         },
         {
           "name": "Mark Member Paid",
           "request": {
             "method": "PATCH",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"paid\": true\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/api/v1/events/{{event_id}}/costs/{{membership_id}}",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "events", "{{event_id}}", "costs", "{{membership_id}}"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "events",
+                "{{event_id}}",
+                "costs",
+                "{{membership_id}}"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Marked paid",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"paid\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/events/{{event_id}}/costs/{{membership_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "events",
+                    "{{event_id}}",
+                    "costs",
+                    "{{membership_id}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"e5f6a7b8-9c0d-4e1f-2a3b-4c5d6e7f8a9b\",\n  \"event_id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"membership_id\": \"42b49369-436f-4303-b243-423f4df404e9\",\n  \"amount\": 500,\n  \"currency\": \"USD\",\n  \"paid\": true,\n  \"paid_at\": \"2026-07-23T07:42:38.190Z\",\n  \"marked_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n}"
+            }
+          ]
         }
       ]
     },
@@ -674,11 +3157,98 @@
             "method": "GET",
             "url": {
               "raw": "{{base_url}}/api/v1/groups/{{group_id}}/stats?period=month",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "groups", "{{group_id}}", "stats"],
-              "query": [{ "key": "period", "value": "month" }]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "groups",
+                "{{group_id}}",
+                "stats"
+              ],
+              "query": [
+                {
+                  "key": "period",
+                  "value": "month"
+                }
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Monthly stats",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups/{{group_id}}/stats?period=month",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups",
+                    "{{group_id}}",
+                    "stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "period",
+                      "value": "month"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"period\": \"month\",\n  \"games_count\": 4,\n  \"leaderboard\": [\n    {\n      \"membership_id\": \"42b49369-436f-4303-b243-423f4df404e9\",\n      \"display_name\": \"Alex Organizer\",\n      \"games_attended\": 4,\n      \"games_total\": 4\n    },\n    {\n      \"membership_id\": \"ae5de9cf-8d9c-4b51-bfa7-8993e5e1be46\",\n      \"display_name\": \"Sam Friend\",\n      \"games_attended\": 3,\n      \"games_total\": 4\n    }\n  ],\n  \"streaks\": {\n    \"42b49369-436f-4303-b243-423f4df404e9\": 4,\n    \"ae5de9cf-8d9c-4b51-bfa7-8993e5e1be46\": 1\n  },\n  \"badges\": {\n    \"most_reliable\": {\n      \"membership_id\": \"42b49369-436f-4303-b243-423f4df404e9\",\n      \"display_name\": \"Alex Organizer\"\n    },\n    \"most_flaky\": {\n      \"membership_id\": \"ae5de9cf-8d9c-4b51-bfa7-8993e5e1be46\",\n      \"display_name\": \"Sam Friend\"\n    }\n  }\n}"
+            },
+            {
+              "name": "Group owner not Pro",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups/{{group_id}}/stats?period=month",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups",
+                    "{{group_id}}",
+                    "stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "period",
+                      "value": "month"
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"requires_pro\",\n    \"message\": \"Group stats are a Pro feature.\",\n    \"details\": {\n      \"paywall_trigger\": \"stats\"\n    }\n  },\n  \"request_id\": \"8a00405e-e531-4474-8d32-cede707cf6a1\"\n}"
+            }
+          ]
         },
         {
           "name": "Get Group Stats (all-time)",
@@ -686,11 +3256,62 @@
             "method": "GET",
             "url": {
               "raw": "{{base_url}}/api/v1/groups/{{group_id}}/stats?period=all",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "groups", "{{group_id}}", "stats"],
-              "query": [{ "key": "period", "value": "all" }]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "groups",
+                "{{group_id}}",
+                "stats"
+              ],
+              "query": [
+                {
+                  "key": "period",
+                  "value": "all"
+                }
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "All-time stats",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups/{{group_id}}/stats?period=all",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups",
+                    "{{group_id}}",
+                    "stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "period",
+                      "value": "all"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"period\": \"all\",\n  \"games_count\": 42,\n  \"leaderboard\": [\n    {\n      \"membership_id\": \"42b49369-436f-4303-b243-423f4df404e9\",\n      \"display_name\": \"Alex Organizer\",\n      \"games_attended\": 40,\n      \"games_total\": 42\n    }\n  ],\n  \"streaks\": {\n    \"42b49369-436f-4303-b243-423f4df404e9\": 11\n  },\n  \"badges\": {\n    \"most_reliable\": {\n      \"membership_id\": \"42b49369-436f-4303-b243-423f4df404e9\",\n      \"display_name\": \"Alex Organizer\"\n    },\n    \"most_flaky\": null\n  }\n}"
+            }
+          ]
         },
         {
           "name": "Get Shareable Stats Card",
@@ -698,10 +3319,52 @@
             "method": "GET",
             "url": {
               "raw": "{{base_url}}/api/v1/groups/{{group_id}}/stats/share",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "groups", "{{group_id}}", "stats", "share"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "groups",
+                "{{group_id}}",
+                "stats",
+                "share"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Shareable card",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/groups/{{group_id}}/stats/share",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "groups",
+                    "{{group_id}}",
+                    "stats",
+                    "share"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"group_name\": \"Sunday Football\",\n  \"group_emoji\": \"⚽️\",\n  \"games_count\": 4,\n  \"top_attendee\": {\n    \"membership_id\": \"42b49369-436f-4303-b243-423f4df404e9\",\n    \"display_name\": \"Alex Organizer\",\n    \"games_attended\": 4,\n    \"games_total\": 4\n  },\n  \"badges\": {\n    \"most_reliable\": {\n      \"membership_id\": \"42b49369-436f-4303-b243-423f4df404e9\",\n      \"display_name\": \"Alex Organizer\"\n    },\n    \"most_flaky\": {\n      \"membership_id\": \"ae5de9cf-8d9c-4b51-bfa7-8993e5e1be46\",\n      \"display_name\": \"Sam Friend\"\n    }\n  }\n}"
+            }
+          ]
         }
       ]
     },
@@ -725,18 +3388,80 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"apns_token\": \"fake-apns-token-for-testing\",\n  \"device_id\": \"{{device_id}}\",\n  \"environment\": \"sandbox\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/api/v1/push/devices",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "push", "devices"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "push",
+                "devices"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Registered",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"apns_token\": \"fake-apns-token-for-testing\",\n  \"device_id\": \"{{device_id}}\",\n  \"environment\": \"sandbox\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/push/devices",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "push",
+                    "devices"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"d1e2f3a4-5b6c-4d7e-8f9a-0b1c2d3e4f5a\",\n  \"user_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"apns_token\": \"fake-apns-token-for-testing\",\n  \"bundle_env\": \"sandbox\",\n  \"device_id\": \"e2e-test-device-1\",\n  \"last_seen_at\": \"2026-07-23T07:42:38.190Z\",\n  \"active\": true,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n}"
+            }
+          ]
         },
         {
           "name": "Remove Push Device",
@@ -744,10 +3469,50 @@
             "method": "DELETE",
             "url": {
               "raw": "{{base_url}}/api/v1/push/devices/{{push_device_row_id}}",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "push", "devices", "{{push_device_row_id}}"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "push",
+                "devices",
+                "{{push_device_row_id}}"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Removed",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/push/devices/{{push_device_row_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "push",
+                    "devices",
+                    "{{push_device_row_id}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": ""
+            }
+          ]
         },
         {
           "name": "Get Notification Preferences",
@@ -755,27 +3520,131 @@
             "method": "GET",
             "url": {
               "raw": "{{base_url}}/api/v1/users/me/notification-preferences",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "users", "me", "notification-preferences"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "me",
+                "notification-preferences"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Preferences",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/users/me/notification-preferences",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "me",
+                    "notification-preferences"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"d0e1f2a3-4b5c-4d6e-7f8a-9b0c1d2e3f4a\",\n  \"user_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"new_game_posted\": true,\n  \"rsvp_changes\": true,\n  \"game_confirmed\": true,\n  \"day_before_nudge\": true,\n  \"weekly_recurring_ask\": true,\n  \"quiet_start\": \"22:00\",\n  \"quiet_end\": \"08:00\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n}"
+            }
+          ]
         },
         {
           "name": "Update Notification Preferences",
           "request": {
             "method": "PUT",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"rsvp_changes\": true,\n  \"day_before_nudge\": true,\n  \"quiet_start\": \"22:00\",\n  \"quiet_end\": \"08:00\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/api/v1/users/me/notification-preferences",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "users", "me", "notification-preferences"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "me",
+                "notification-preferences"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Updated",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"rsvp_changes\": true,\n  \"day_before_nudge\": true,\n  \"quiet_start\": \"22:00\",\n  \"quiet_end\": \"08:00\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/users/me/notification-preferences",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "me",
+                    "notification-preferences"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"d0e1f2a3-4b5c-4d6e-7f8a-9b0c1d2e3f4a\",\n  \"user_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"new_game_posted\": true,\n  \"rsvp_changes\": true,\n  \"game_confirmed\": true,\n  \"day_before_nudge\": true,\n  \"weekly_recurring_ask\": true,\n  \"quiet_start\": \"22:00\",\n  \"quiet_end\": \"08:00\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n}"
+            }
+          ]
         }
       ]
     },
@@ -786,58 +3655,391 @@
           "name": "Verify StoreKit Transaction",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"signed_transaction\": \"<paste a real StoreKit 2 JWS Transaction.jwsRepresentation here>\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
-            "url": { "raw": "{{base_url}}/api/v1/billing/verify", "host": ["{{base_url}}"], "path": ["api", "v1", "billing", "verify"] },
+            "url": {
+              "raw": "{{base_url}}/api/v1/billing/verify",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "billing",
+                "verify"
+              ]
+            },
             "description": "Requires a real signed transaction from a StoreKit sandbox purchase — the server verifies the x5c certificate chain against Apple's root of trust."
-          }
+          },
+          "response": [
+            {
+              "name": "Pro unlocked",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"signed_transaction\": \"<paste a real StoreKit 2 JWS Transaction.jwsRepresentation here>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/billing/verify",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "billing",
+                    "verify"
+                  ]
+                },
+                "description": "Requires a real signed transaction from a StoreKit sandbox purchase — the server verifies the x5c certificate chain against Apple's root of trust."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"is_pro\": true,\n  \"subscription\": {\n    \"id\": \"e1f2a3b4-5c6d-4e7f-8a9b-0c1d2e3f4a5b\",\n    \"user_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n    \"original_transaction_id\": \"1000000000000001\",\n    \"product_id\": \"whenwe.pro.annual\",\n    \"status\": \"active\",\n    \"expires_at\": \"2027-07-23T00:00:00.000Z\",\n    \"auto_renew\": true,\n    \"environment\": \"sandbox\",\n    \"latest_transaction_id\": \"1000000000000001\",\n    \"created_at\": \"2026-07-23T07:42:38.190Z\",\n    \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n  },\n  \"active_event_passes\": []\n}"
+            },
+            {
+              "name": "Invalid signature",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"signed_transaction\": \"<paste a real StoreKit 2 JWS Transaction.jwsRepresentation here>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/billing/verify",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "billing",
+                    "verify"
+                  ]
+                },
+                "description": "Requires a real signed transaction from a StoreKit sandbox purchase — the server verifies the x5c certificate chain against Apple's root of trust."
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"validation_error\",\n    \"message\": \"Missing x5c certificate chain in JWS header.\"\n  },\n  \"request_id\": \"8a00405e-e531-4474-8d32-cede707cf6a1\"\n}"
+            }
+          ]
         },
         {
           "name": "Get Entitlements",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/api/v1/billing/entitlements", "host": ["{{base_url}}"], "path": ["api", "v1", "billing", "entitlements"] }
-          }
+            "url": {
+              "raw": "{{base_url}}/api/v1/billing/entitlements",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "billing",
+                "entitlements"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Entitlements",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/billing/entitlements",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "billing",
+                    "entitlements"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"is_pro\": true,\n  \"subscription\": {\n    \"id\": \"e1f2a3b4-5c6d-4e7f-8a9b-0c1d2e3f4a5b\",\n    \"user_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n    \"original_transaction_id\": \"1000000000000001\",\n    \"product_id\": \"whenwe.pro.annual\",\n    \"status\": \"active\",\n    \"expires_at\": \"2027-07-23T00:00:00.000Z\",\n    \"auto_renew\": true,\n    \"environment\": \"sandbox\",\n    \"latest_transaction_id\": \"1000000000000001\",\n    \"created_at\": \"2026-07-23T07:42:38.190Z\",\n    \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n  },\n  \"active_event_passes\": []\n}"
+            }
+          ]
         },
         {
           "name": "Redeem Event Pass",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"transaction_id\": \"{{transaction_id}}\",\n  \"event_id\": \"{{event_id}}\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/api/v1/billing/event-pass/redeem",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "billing", "event-pass", "redeem"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "billing",
+                "event-pass",
+                "redeem"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Redeemed",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"transaction_id\": \"{{transaction_id}}\",\n  \"event_id\": \"{{event_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/billing/event-pass/redeem",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "billing",
+                    "event-pass",
+                    "redeem"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"c9d0e1f2-3a4b-4c5d-6e7f-8a9b0c1d2e3f\",\n  \"user_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"event_id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"transaction_id\": \"1000000000000001\",\n  \"redeemed_at\": \"2026-07-23T07:42:38.190Z\",\n  \"expires_at\": \"2026-09-02T19:00:00.000Z\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n}"
+            },
+            {
+              "name": "Pass not found",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"transaction_id\": \"{{transaction_id}}\",\n  \"event_id\": \"{{event_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/billing/event-pass/redeem",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "billing",
+                    "event-pass",
+                    "redeem"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"Event pass not found.\"\n  },\n  \"request_id\": \"8a00405e-e531-4474-8d32-cede707cf6a1\"\n}"
+            }
+          ]
         },
         {
           "name": "Apple Server Notification (webhook)",
           "request": {
-            "auth": { "type": "noauth" },
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"signedPayload\": \"<paste a real App Store Server Notification v2 signedPayload JWS here>\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/api/v1/billing/webhooks/apple",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "billing", "webhooks", "apple"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "billing",
+                "webhooks",
+                "apple"
+              ]
             },
             "description": "Called directly by Apple in production — no bearer auth, the JWS signature is the authentication. Idempotent by notificationUUID."
-          }
+          },
+          "response": [
+            {
+              "name": "Acknowledged",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"signedPayload\": \"<paste a real App Store Server Notification v2 signedPayload JWS here>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/billing/webhooks/apple",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "billing",
+                    "webhooks",
+                    "apple"
+                  ]
+                },
+                "description": "Called directly by Apple in production — no bearer auth, the JWS signature is the authentication. Idempotent by notificationUUID."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"received\": true\n}"
+            }
+          ]
         }
       ]
     },
@@ -847,15 +4049,86 @@
         {
           "name": "Get Public Event Page",
           "request": {
-            "auth": { "type": "noauth" },
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
             "url": {
               "raw": "{{base_url}}/w/{{share_slug}}",
-              "host": ["{{base_url}}"],
-              "path": ["w", "{{share_slug}}"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "w",
+                "{{share_slug}}"
+              ]
             },
             "description": "NOT under /api/v1 — this is the public mobile web RSVP page endpoint. Returns event details + a short-lived realtime_token for the Socket.IO room."
-          }
+          },
+          "response": [
+            {
+              "name": "Event page",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/w/{{share_slug}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "w",
+                    "{{share_slug}}"
+                  ]
+                },
+                "description": "NOT under /api/v1 — this is the public mobile web RSVP page endpoint. Returns event details + a short-lived realtime_token for the Socket.IO room."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"title\": null,\n  \"activity_type\": \"football\",\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"location_address\": null,\n  \"status\": \"open\",\n  \"capacity\": 10,\n  \"counts\": {\n    \"going\": 0,\n    \"maybe\": 0,\n    \"not_going\": 0,\n    \"waiting\": 0\n  },\n  \"group\": {\n    \"name\": \"Sunday Football\",\n    \"emoji\": \"⚽️\"\n  },\n  \"share_card\": {\n    \"title\": null,\n    \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n    \"location_name\": \"Riverside Pitch\",\n    \"deep_link\": \"whenwe://event/c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n    \"share_url\": \"http://localhost:3000/w/CVij4Z6RC6TK\",\n    \"og_image_url\": \"http://localhost:3000/og/event/CVij4Z6RC6TK.png\"\n  },\n  \"realtime_token\": \"eyJldmVudF9pZCI6ImM5ZTllMGM1LWY5YzMtNGQxNi05YzUzLTU4MjM3YmQwNmM0YiIsImV4cCI6MTc4NDc5NDM4NzIzM30.wi0q6Ij2ToZLF2HwoHmqlL4jTqR6FOqpPpBQq71k5kA\"\n}"
+            },
+            {
+              "name": "Event not found",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/w/{{share_slug}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "w",
+                    "{{share_slug}}"
+                  ]
+                },
+                "description": "NOT under /api/v1 — this is the public mobile web RSVP page endpoint. Returns event details + a short-lived realtime_token for the Socket.IO room."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"Event not found.\"\n  },\n  \"request_id\": \"8a00405e-e531-4474-8d32-cede707cf6a1\"\n}"
+            }
+          ]
         },
         {
           "name": "Submit Public RSVP",
@@ -873,39 +4146,182 @@
             }
           ],
           "request": {
-            "auth": { "type": "noauth" },
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Jordan\",\n  \"response\": \"going\",\n  \"guest_count\": 0\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/api/v1/public/events/{{share_slug}}/rsvp",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "public", "events", "{{share_slug}}", "rsvp"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "public",
+                "events",
+                "{{share_slug}}",
+                "rsvp"
+              ]
             },
             "description": "First response creates a tokenless membership and returns member_token (also set as an httpOnly cookie for real browsers). Send it back as `member_token` in the body on the same person's next RSVP to update rather than create a new one."
-          }
+          },
+          "response": [
+            {
+              "name": "First response",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Jordan\",\n  \"response\": \"going\",\n  \"guest_count\": 0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/public/events/{{share_slug}}/rsvp",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "public",
+                    "events",
+                    "{{share_slug}}",
+                    "rsvp"
+                  ]
+                },
+                "description": "First response creates a tokenless membership and returns member_token (also set as an httpOnly cookie for real browsers). Send it back as `member_token` in the body on the same person's next RSVP to update rather than create a new one."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"rsvp\": {\n    \"id\": \"2e4bcd67-d9dc-4bc9-80b3-e600ef98da25\",\n    \"event_id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n    \"membership_id\": \"ae5de9cf-8d9c-4b51-bfa7-8993e5e1be46\",\n    \"response\": \"going\",\n    \"responded_at\": \"2026-07-23T07:42:38.190Z\",\n    \"source\": \"app\",\n    \"guest_count\": 0,\n    \"created_at\": \"2026-07-23T07:42:38.190Z\",\n    \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n  },\n  \"member_token\": \"eyJtZW1iZXJzaGlwX2lkIjoiYWU1ZGU5Y2YtOGQ5Yy00YjUxLWJmYTctODk5M2U1ZTFiZTQ2IiwiZXZlbnRfaWQiOiJjOWU5ZTBjNS1mOWMzLTRkMTYtOWM1My01ODIzN2JkMDZjNGIifQ.iVCiwoqBfrqhfoSkp0J-mVA7OTVtbeYMu4C7Ni0HH-A\",\n  \"counts\": {\n    \"going\": 1,\n    \"maybe\": 0,\n    \"not_going\": 0,\n    \"waiting\": 0\n  }\n}"
+            }
+          ]
         },
         {
           "name": "Log Install Intent",
           "request": {
-            "auth": { "type": "noauth" },
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"member_token\": \"{{member_token}}\",\n  \"source\": \"web_rsvp\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/api/v1/public/events/{{share_slug}}/install-intent",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "public", "events", "{{share_slug}}", "install-intent"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "public",
+                "events",
+                "{{share_slug}}",
+                "install-intent"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Logged",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"member_token\": \"{{member_token}}\",\n  \"source\": \"web_rsvp\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/public/events/{{share_slug}}/install-intent",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "public",
+                    "events",
+                    "{{share_slug}}",
+                    "install-intent"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"logged\": true\n}"
+            }
+          ]
         }
       ]
     },
@@ -916,8 +4332,79 @@
           "name": "Get Next Event (widget payload)",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{base_url}}/api/v1/widget/next", "host": ["{{base_url}}"], "path": ["api", "v1", "widget", "next"] }
-          }
+            "url": {
+              "raw": "{{base_url}}/api/v1/widget/next",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "widget",
+                "next"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Has upcoming event",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/widget/next",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "widget",
+                    "next"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"has_event\": true,\n  \"event_id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"group_emoji\": \"⚽️\",\n  \"activity_type\": \"football\",\n  \"title\": null,\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"going\": 2,\n  \"capacity\": 10,\n  \"confirmed\": true,\n  \"going_avatars\": [\n    {\n      \"display_name\": \"Alex Organizer\",\n      \"avatar_url\": null\n    },\n    {\n      \"display_name\": \"Sam Friend\",\n      \"avatar_url\": null\n    }\n  ]\n}"
+            },
+            {
+              "name": "No upcoming event",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/widget/next",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "widget",
+                    "next"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"has_event\": false\n}"
+            }
+          ]
         }
       ]
     },
@@ -927,45 +4414,227 @@
         {
           "name": "Search Help Articles",
           "request": {
-            "auth": { "type": "noauth" },
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
             "url": {
               "raw": "{{base_url}}/api/v1/support/articles?query=waitlist",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "support", "articles"],
-              "query": [{ "key": "query", "value": "waitlist" }]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "support",
+                "articles"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "waitlist"
+                }
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Results",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/api/v1/support/articles?query=waitlist",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "support",
+                    "articles"
+                  ],
+                  "query": [
+                    {
+                      "key": "query",
+                      "value": "waitlist"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": \"waitlist-explained\",\n    \"title\": \"How the waitlist and capacity work\",\n    \"summary\": \"What happens when a game fills up, and how auto-promotion works.\",\n    \"tags\": [\n      \"waitlist\",\n      \"capacity\"\n    ],\n    \"url\": \"https://help.whenwe.app/waitlist\"\n  }\n]"
+            }
+          ]
         },
         {
           "name": "Create Support Ticket",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"type\": \"bug\",\n  \"subject\": \"RSVP count looks off\",\n  \"body\": \"After promoting a waitlisted member the going count didn't update.\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
-            "url": { "raw": "{{base_url}}/api/v1/support/tickets", "host": ["{{base_url}}"], "path": ["api", "v1", "support", "tickets"] }
-          }
+            "url": {
+              "raw": "{{base_url}}/api/v1/support/tickets",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "support",
+                "tickets"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"type\": \"bug\",\n  \"subject\": \"RSVP count looks off\",\n  \"body\": \"After promoting a waitlisted member the going count didn't update.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/support/tickets",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "support",
+                    "tickets"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"f6a7b8c9-0d1e-4f2a-3b4c-5d6e7f8a9b0c\",\n  \"user_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"type\": \"bug\",\n  \"subject\": \"RSVP count looks off\",\n  \"body\": \"After promoting a waitlisted member the going count didn't update.\",\n  \"status\": \"open\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n}"
+            }
+          ]
         },
         {
           "name": "Create Feature Suggestion",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"subject\": \"Dark mode for the web RSVP page\",\n  \"body\": \"Would love a dark theme for the tokenless RSVP page.\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/api/v1/support/feature-suggestions",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "support", "feature-suggestions"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "support",
+                "feature-suggestions"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"subject\": \"Dark mode for the web RSVP page\",\n  \"body\": \"Would love a dark theme for the tokenless RSVP page.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/support/feature-suggestions",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "support",
+                    "feature-suggestions"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"a7b8c9d0-1e2f-4a3b-4c5d-6e7f8a9b0c1d\",\n  \"user_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"subject\": \"Dark mode for the web RSVP page\",\n  \"body\": \"Would love a dark theme for the tokenless RSVP page.\",\n  \"status\": \"submitted\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n}"
+            }
+          ]
         }
       ]
     },
@@ -975,35 +4644,176 @@
         {
           "name": "Ingest Single Event",
           "request": {
-            "auth": { "type": "noauth" },
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"paywall_viewed\",\n  \"props\": { \"trigger_source\": \"second_group\" },\n  \"client_ts\": \"2026-07-23T12:00:00.000Z\"\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
-            "url": { "raw": "{{base_url}}/api/v1/analytics/events", "host": ["{{base_url}}"], "path": ["api", "v1", "analytics", "events"] },
+            "url": {
+              "raw": "{{base_url}}/api/v1/analytics/events",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "analytics",
+                "events"
+              ]
+            },
             "description": "Works with or without a Bearer token — pass one to attribute the event to a user."
-          }
+          },
+          "response": [
+            {
+              "name": "Ingested",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"paywall_viewed\",\n  \"props\": { \"trigger_source\": \"second_group\" },\n  \"client_ts\": \"2026-07-23T12:00:00.000Z\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/analytics/events",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "analytics",
+                    "events"
+                  ]
+                },
+                "description": "Works with or without a Bearer token — pass one to attribute the event to a user."
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"b8c9d0e1-2f3a-4b4c-5d6e-7f8a9b0c1d2e\",\n  \"user_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"name\": \"paywall_viewed\",\n  \"props\": {\n    \"trigger_source\": \"second_group\"\n  },\n  \"client_ts\": \"2026-07-23T07:42:38.190Z\",\n  \"server_ts\": \"2026-07-23T07:42:38.190Z\"\n}"
+            }
+          ]
         },
         {
           "name": "Ingest Batch",
           "request": {
-            "auth": { "type": "noauth" },
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"events\": [\n    { \"name\": \"app_open\", \"client_ts\": \"2026-07-23T12:00:00.000Z\" },\n    { \"name\": \"onboarding_step_1\", \"client_ts\": \"2026-07-23T12:00:05.000Z\" }\n  ]\n}",
-              "options": { "raw": { "language": "json" } }
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
             "url": {
               "raw": "{{base_url}}/api/v1/analytics/events/batch",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "analytics", "events", "batch"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "analytics",
+                "events",
+                "batch"
+              ]
             }
-          }
+          },
+          "response": [
+            {
+              "name": "Ingested",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"events\": [\n    { \"name\": \"app_open\", \"client_ts\": \"2026-07-23T12:00:00.000Z\" },\n    { \"name\": \"onboarding_step_1\", \"client_ts\": \"2026-07-23T12:00:05.000Z\" }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/analytics/events/batch",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "analytics",
+                    "events",
+                    "batch"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"ingested\": 2\n}"
+            }
+          ]
         }
       ]
     },
@@ -1013,18 +4823,129 @@
         {
           "name": "Liveness",
           "request": {
-            "auth": { "type": "noauth" },
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
-            "url": { "raw": "{{base_url}}/healthz", "host": ["{{base_url}}"], "path": ["healthz"] }
-          }
+            "url": {
+              "raw": "{{base_url}}/healthz",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "healthz"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Alive",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/healthz",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "healthz"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"ok\"\n}"
+            }
+          ]
         },
         {
           "name": "Readiness",
           "request": {
-            "auth": { "type": "noauth" },
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
-            "url": { "raw": "{{base_url}}/readyz", "host": ["{{base_url}}"], "path": ["readyz"] }
-          }
+            "url": {
+              "raw": "{{base_url}}/readyz",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "readyz"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Ready",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/readyz",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "readyz"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"ready\",\n  \"checks\": {\n    \"database\": true,\n    \"redis\": true\n  }\n}"
+            },
+            {
+              "name": "Not ready",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/readyz",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "readyz"
+                  ]
+                }
+              },
+              "status": "Service Unavailable",
+              "code": 503,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"not_ready\",\n  \"checks\": {\n    \"database\": false,\n    \"redis\": true\n  }\n}"
+            }
+          ]
         }
       ]
     }
