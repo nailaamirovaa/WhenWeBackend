@@ -49,8 +49,6 @@ export class EventsService {
         notes: dto.notes,
         capacity: dto.capacity,
         minPlayers: dto.min_players,
-        costPerPerson: dto.cost_per_person,
-        currency: dto.currency ?? 'USD',
         waitlistEnabled,
         status: 'open',
         createdBy: userId,
@@ -79,13 +77,10 @@ export class EventsService {
       include: { membership: true },
     });
 
-    const isPro = await this.entitlementService.isPro(event.createdBy);
-
     return {
       ...event,
       counts,
       rsvps,
-      costs_visible: isPro,
       share_card: this.shareCardPayload(event),
     };
   }
@@ -121,8 +116,6 @@ export class EventsService {
         notes: dto.notes,
         capacity: dto.capacity,
         minPlayers: dto.min_players,
-        costPerPerson: dto.cost_per_person,
-        currency: dto.currency,
       },
     });
     this.realtime.emitToEvent(eventId, 'event.updated', { event_id: eventId });

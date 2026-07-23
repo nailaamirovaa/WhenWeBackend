@@ -3,33 +3,32 @@ import { Test } from '@nestjs/testing';
 import { io, Socket } from 'socket.io-client';
 import request from 'supertest';
 import { AppModule } from '../src/app.module';
-import { SMS_PROVIDER } from '../src/modules/auth/sms/sms-provider.interface';
-import { FakeSmsProvider } from './fake-sms.provider';
+import { AppleIdentityService } from '../src/modules/auth/apple/apple-identity.service';
+import { FakeAppleIdentityService } from './fake-identity.service';
 import { RedisIoAdapter } from '../src/modules/realtime/redis-io.adapter';
 
 /**
- * Golden path (§12 acceptance criteria): phone auth -> create group -> create
- * event -> member web RSVP (tokenless) -> realtime counter update -> min
- * reached -> "confirmed" + push queued -> second group blocked with requires_pro.
+ * Golden path (§12 acceptance criteria): Apple sign-in -> create group ->
+ * create event -> member web RSVP (tokenless) -> realtime counter update ->
+ * min reached -> "confirmed" + push queued -> second group blocked with
+ * requires_pro.
  *
  * Requires a real Postgres + Redis reachable via DATABASE_URL / REDIS_URL
  * (see .env.example) — point these at a docker-compose stack or Testcontainers-
- * managed containers in CI. Uses randomized phone numbers so it's safe to run
- * against a non-empty database.
+ * managed containers in CI. AppleIdentityService is overridden with a fake so
+ * the test doesn't need a real Apple-signed identity token.
  */
 describe('Golden path (e2e)', () => {
   let app: INestApplication;
   let baseUrl: string;
-  let fakeSms: FakeSmsProvider;
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
-      .overrideProvider(SMS_PROVIDER)
-      .useClass(FakeSmsProvider)
+      .overrideProvider(AppleIdentityService)
+      .useClass(FakeAppleIdentityService)
       .compile();
 
     app = moduleRef.createNestApplication();
-    fakeSms = app.get(SMS_PROVIDER);
 
     app.setGlobalPrefix('api/v1', {
       exclude: [
@@ -57,21 +56,17 @@ describe('Golden path (e2e)', () => {
   });
 
   it('runs the full golden path', async () => {
-    const phone = `+1555${Date.now().toString().slice(-7)}`;
+    const identityToken = `golden-path-${Date.now()}`;
 
-    // 1. Phone auth
-    await request(baseUrl).post('/api/v1/auth/phone/start').send({ phone_e164: phone }).expect(200);
-    const code = fakeSms.sentCodes.get(phone);
-    expect(code).toMatch(/^\d{6}$/);
-
-    const verifyRes = await request(baseUrl)
-      .post('/api/v1/auth/phone/verify')
-      .send({ phone_e164: phone, code })
+    // 1. Sign in with Apple
+    const authRes = await request(baseUrl)
+      .post('/api/v1/auth/apple')
+      .send({ identity_token: identityToken, full_name: 'E2E Organizer' })
       .expect(200);
 
-    const accessToken = verifyRes.body.tokens.access_token as string;
+    const accessToken = authRes.body.tokens.access_token as string;
     expect(accessToken).toBeTruthy();
-    expect(verifyRes.body.is_new).toBe(true);
+    expect(authRes.body.is_new).toBe(true);
 
     // 2. Create group
     const groupRes = await request(baseUrl)

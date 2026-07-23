@@ -2,11 +2,8 @@ import { EntitlementService } from './entitlement.service';
 
 function makePrismaMock() {
   return {
-    subscription: { findFirst: jest.fn() },
-    event: { findUnique: jest.fn() },
-    eventPass: { findFirst: jest.fn() },
+    user: { findUnique: jest.fn() },
     group: { count: jest.fn() },
-    user: { update: jest.fn() },
   } as any;
 }
 
@@ -20,53 +17,20 @@ describe('EntitlementService', () => {
   });
 
   describe('isPro', () => {
-    it('returns true when an active/trial/grace subscription is not expired', async () => {
-      prisma.subscription.findFirst.mockResolvedValue({ id: 'sub_1' });
+    it('returns true when the user has isPro set', async () => {
+      prisma.user.findUnique.mockResolvedValue({ id: 'user_1', isPro: true });
       await expect(service.isPro('user_1')).resolves.toBe(true);
-      expect(prisma.subscription.findFirst).toHaveBeenCalledWith(
-        expect.objectContaining({
-          where: expect.objectContaining({
-            userId: 'user_1',
-            status: { in: ['trial', 'active', 'grace'] },
-          }),
-        }),
-      );
+      expect(prisma.user.findUnique).toHaveBeenCalledWith({ where: { id: 'user_1' } });
     });
 
-    it('returns false when no matching subscription exists', async () => {
-      prisma.subscription.findFirst.mockResolvedValue(null);
+    it('returns false when the user has isPro false', async () => {
+      prisma.user.findUnique.mockResolvedValue({ id: 'user_1', isPro: false });
       await expect(service.isPro('user_1')).resolves.toBe(false);
     });
-  });
 
-  describe('eventUnlocked', () => {
-    it('returns false when the event does not exist', async () => {
-      prisma.event.findUnique.mockResolvedValue(null);
-      await expect(service.eventUnlocked('missing_event')).resolves.toBe(false);
-    });
-
-    it('returns true when the group owner is Pro, without checking for an event pass', async () => {
-      prisma.event.findUnique.mockResolvedValue({ group: { ownerId: 'owner_1' } });
-      prisma.subscription.findFirst.mockResolvedValue({ id: 'sub_1' });
-
-      await expect(service.eventUnlocked('event_1')).resolves.toBe(true);
-      expect(prisma.eventPass.findFirst).not.toHaveBeenCalled();
-    });
-
-    it('falls back to a valid event pass when the owner is not Pro', async () => {
-      prisma.event.findUnique.mockResolvedValue({ group: { ownerId: 'owner_1' } });
-      prisma.subscription.findFirst.mockResolvedValue(null);
-      prisma.eventPass.findFirst.mockResolvedValue({ id: 'pass_1' });
-
-      await expect(service.eventUnlocked('event_1')).resolves.toBe(true);
-    });
-
-    it('returns false when the owner is not Pro and there is no valid event pass', async () => {
-      prisma.event.findUnique.mockResolvedValue({ group: { ownerId: 'owner_1' } });
-      prisma.subscription.findFirst.mockResolvedValue(null);
-      prisma.eventPass.findFirst.mockResolvedValue(null);
-
-      await expect(service.eventUnlocked('event_1')).resolves.toBe(false);
+    it('returns false when the user does not exist', async () => {
+      prisma.user.findUnique.mockResolvedValue(null);
+      await expect(service.isPro('missing_user')).resolves.toBe(false);
     });
   });
 

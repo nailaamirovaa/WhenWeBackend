@@ -23,23 +23,15 @@ export default () => ({
     shareTokenSecret: process.env.SHARE_TOKEN_SECRET ?? 'dev-share-token-secret',
   },
 
-  sms: {
-    provider: process.env.SMS_PROVIDER ?? 'console',
-    twilio: {
-      accountSid: process.env.TWILIO_ACCOUNT_SID,
-      authToken: process.env.TWILIO_AUTH_TOKEN,
-      verifyServiceSid: process.env.TWILIO_VERIFY_SERVICE_SID,
-      fromNumber: process.env.TWILIO_FROM_NUMBER,
-    },
-    otpTtlMinutes: parseInt(process.env.OTP_TTL_MINUTES ?? '10', 10),
-    otpMaxAttempts: parseInt(process.env.OTP_MAX_ATTEMPTS ?? '5', 10),
-    otpResendCooldownSeconds: parseInt(process.env.OTP_RESEND_COOLDOWN_SECONDS ?? '30', 10),
-  },
-
   apple: {
     clientId: process.env.APPLE_CLIENT_ID ?? 'com.whenwe.app',
     keysUrl: process.env.APPLE_KEYS_URL ?? 'https://appleid.apple.com/auth/keys',
     issuer: process.env.APPLE_ISSUER ?? 'https://appleid.apple.com',
+  },
+
+  google: {
+    clientId: process.env.GOOGLE_CLIENT_ID ?? '',
+    keysUrl: process.env.GOOGLE_KEYS_URL ?? 'https://www.googleapis.com/oauth2/v3/certs',
   },
 
   apns: {
@@ -49,21 +41,6 @@ export default () => ({
     bundleId: process.env.APNS_BUNDLE_ID ?? 'com.whenwe.app',
     privateKeyPath: process.env.APNS_PRIVATE_KEY_PATH,
     production: process.env.APNS_PRODUCTION === 'true',
-  },
-
-  appStore: {
-    issuerId: process.env.APPSTORE_ISSUER_ID,
-    keyId: process.env.APPSTORE_KEY_ID,
-    privateKeyPath: process.env.APPSTORE_PRIVATE_KEY_PATH,
-    bundleId: process.env.APPSTORE_BUNDLE_ID ?? 'com.whenwe.app',
-    environment: process.env.APPSTORE_ENVIRONMENT ?? 'Sandbox',
-    rootCertsPath: process.env.APPSTORE_ROOT_CERTS_PATH,
-    products: {
-      proAnnual: process.env.PRODUCT_PRO_ANNUAL ?? 'whenwe.pro.annual',
-      proMonthly: process.env.PRODUCT_PRO_MONTHLY ?? 'whenwe.pro.monthly',
-      eventPass: process.env.PRODUCT_EVENT_PASS ?? 'whenwe.eventpass',
-    },
-    trialDays: parseInt(process.env.PRO_TRIAL_DAYS ?? '14', 10),
   },
 
   throttle: {

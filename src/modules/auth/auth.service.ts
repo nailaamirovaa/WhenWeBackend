@@ -1,16 +1,11 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import * as argon2 from 'argon2';
-import { randomInt } from 'crypto';
 import { PrismaService } from '../../common/prisma/prisma.service';
-import {
-  TooManyRequestsException,
-  UnauthorizedException,
-  ValidationException,
-} from '../../common/errors/app.exception';
-import { SmsProvider, SMS_PROVIDER } from './sms/sms-provider.interface';
+import { UnauthorizedException } from '../../common/errors/app.exception';
 import { AppleIdentityService } from './apple/apple-identity.service';
+import { GoogleIdentityService } from './google/google-identity.service';
 import {
   composeRefreshToken,
   generateRefreshSecret,
@@ -36,91 +31,8 @@ export class AuthService {
     private readonly jwtService: JwtService,
     private readonly config: ConfigService,
     private readonly appleIdentityService: AppleIdentityService,
-    @Inject(SMS_PROVIDER) private readonly smsProvider: SmsProvider,
+    private readonly googleIdentityService: GoogleIdentityService,
   ) {}
-
-  // ── Phone OTP ────────────────────────────────────────────────────────
-
-  async startPhoneVerification(phoneE164: string): Promise<{ expires_in_seconds: number }> {
-    const cooldownSeconds = this.config.get<number>('sms.otpResendCooldownSeconds')!;
-    const ttlMinutes = this.config.get<number>('sms.otpTtlMinutes')!;
-
-    const latest = await this.prisma.phoneVerification.findFirst({
-      where: { phoneE164 },
-      orderBy: { createdAt: 'desc' },
-    });
-
-    if (latest) {
-      const secondsSinceSent = (Date.now() - latest.lastSentAt.getTime()) / 1000;
-      if (secondsSinceSent < cooldownSeconds) {
-        throw new TooManyRequestsException(
-          `Please wait ${Math.ceil(cooldownSeconds - secondsSinceSent)}s before requesting another code.`,
-        );
-      }
-    }
-
-    const code = randomInt(0, 1_000_000).toString().padStart(6, '0');
-    const codeHash = await argon2.hash(code);
-    const expiresAt = new Date(Date.now() + ttlMinutes * 60_000);
-
-    await this.prisma.phoneVerification.create({
-      data: {
-        phoneE164,
-        codeHash,
-        expiresAt,
-        sendCount: (latest?.sendCount ?? 0) + 1,
-        lastSentAt: new Date(),
-      },
-    });
-
-    await this.smsProvider.sendOtp(phoneE164, code);
-
-    return { expires_in_seconds: ttlMinutes * 60 };
-  }
-
-  async verifyPhoneCode(
-    phoneE164: string,
-    code: string,
-    device: DeviceContext,
-  ): Promise<{ user: any; is_new: boolean; tokens: TokenPair }> {
-    const maxAttempts = this.config.get<number>('sms.otpMaxAttempts')!;
-
-    const verification = await this.prisma.phoneVerification.findFirst({
-      where: { phoneE164, consumedAt: null },
-      orderBy: { createdAt: 'desc' },
-    });
-
-    if (!verification || verification.expiresAt < new Date()) {
-      throw new ValidationException('Code expired or not found. Request a new one.');
-    }
-    if (verification.attempts >= maxAttempts) {
-      throw new TooManyRequestsException('Too many attempts. Request a new code.');
-    }
-
-    const matches = await argon2.verify(verification.codeHash, code);
-    if (!matches) {
-      await this.prisma.phoneVerification.update({
-        where: { id: verification.id },
-        data: { attempts: { increment: 1 } },
-      });
-      throw new ValidationException('Incorrect code.');
-    }
-
-    await this.prisma.phoneVerification.update({
-      where: { id: verification.id },
-      data: { consumedAt: new Date() },
-    });
-
-    const existing = await this.prisma.user.findUnique({ where: { phoneE164 } });
-    const user =
-      existing ??
-      (await this.prisma.user.create({
-        data: { phoneE164 },
-      }));
-
-    const tokens = await this.issueTokenPair(user.id, device);
-    return { user, is_new: !existing, tokens };
-  }
 
   // ── Sign in with Apple ───────────────────────────────────────────────
 
@@ -139,6 +51,31 @@ export class AuthService {
           appleUserId: payload.sub,
           email: payload.email,
           fullName,
+        },
+      }));
+
+    const tokens = await this.issueTokenPair(user.id, device);
+    return { user, is_new: !existing, tokens };
+  }
+
+  // ── Sign in with Google ──────────────────────────────────────────────
+
+  async authenticateWithGoogle(
+    idToken: string,
+    fullName: string | undefined,
+    device: DeviceContext,
+  ): Promise<{ user: any; is_new: boolean; tokens: TokenPair }> {
+    const payload = await this.googleIdentityService.verify(idToken);
+
+    const existing = await this.prisma.user.findUnique({ where: { googleUserId: payload.sub } });
+    const user =
+      existing ??
+      (await this.prisma.user.create({
+        data: {
+          googleUserId: payload.sub,
+          email: payload.email,
+          fullName: fullName ?? payload.name,
+          avatarUrl: payload.picture,
         },
       }));
 

@@ -6,12 +6,10 @@ import { RecurringMaterializerHandler } from './handlers/recurring-materializer.
 import { RemindersHandler } from './handlers/reminders.handler';
 import { WaitlistSweepHandler } from './handlers/waitlist-sweep.handler';
 import { ConfirmedWatcherHandler } from './handlers/confirmed-watcher.handler';
-import { SubscriptionReconciliationHandler } from './handlers/subscription-reconciliation.handler';
 import { TokenHygieneHandler } from './handlers/token-hygiene.handler';
 import { StatsRollupHandler } from './handlers/stats-rollup.handler';
 import { EventsModule } from '../modules/events/events.module';
 import { NotificationsModule } from '../modules/notifications/notifications.module';
-import { BillingModule } from '../modules/billing/billing.module';
 import { AnalyticsModule } from '../modules/analytics/analytics.module';
 
 @Module({
@@ -19,7 +17,6 @@ import { AnalyticsModule } from '../modules/analytics/analytics.module';
     BullModule.registerQueue({ name: 'jobs' }),
     EventsModule,
     NotificationsModule,
-    BillingModule,
     AnalyticsModule,
   ],
   providers: [
@@ -29,7 +26,6 @@ import { AnalyticsModule } from '../modules/analytics/analytics.module';
     RemindersHandler,
     WaitlistSweepHandler,
     ConfirmedWatcherHandler,
-    SubscriptionReconciliationHandler,
     TokenHygieneHandler,
     StatsRollupHandler,
   ],

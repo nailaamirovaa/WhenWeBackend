@@ -47,8 +47,8 @@ export class UsersService {
     await this.prisma.user.update({
       where: { id: userId },
       data: {
-        phoneE164: null,
         appleUserId: null,
+        googleUserId: null,
         fullName: 'Deleted user',
         avatarUrl: null,
         email: null,

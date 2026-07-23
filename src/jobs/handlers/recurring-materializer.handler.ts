@@ -52,8 +52,6 @@ export class RecurringMaterializerHandler {
           locationAddress: template.location_address,
           capacity: template.capacity,
           minPlayers: template.min_players,
-          costPerPerson: template.cost_per_person,
-          currency: template.currency ?? 'USD',
           waitlistEnabled: !!template.waitlist_enabled,
           status: 'open',
           recurringSeriesId: series.id,

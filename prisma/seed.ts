@@ -13,10 +13,10 @@ function shareSlug(): string {
 
 async function main() {
   const organizer = await prisma.user.upsert({
-    where: { phoneE164: '+15550001111' },
+    where: { appleUserId: 'seed.apple.organizer' },
     update: {},
     create: {
-      phoneE164: '+15550001111',
+      appleUserId: 'seed.apple.organizer',
       fullName: 'Alex Organizer',
       locale: 'en',
       timeZone: 'America/New_York',
@@ -25,10 +25,10 @@ async function main() {
   });
 
   const friend = await prisma.user.upsert({
-    where: { phoneE164: '+15550002222' },
+    where: { googleUserId: 'seed.google.friend' },
     update: {},
     create: {
-      phoneE164: '+15550002222',
+      googleUserId: 'seed.google.friend',
       fullName: 'Sam Friend',
       locale: 'en',
       timeZone: 'America/New_York',
@@ -83,8 +83,6 @@ async function main() {
       locationName: 'Riverside Pitch',
       capacity: 12,
       minPlayers: 8,
-      costPerPerson: 500,
-      currency: 'USD',
       waitlistEnabled: true,
       status: 'open',
       createdBy: organizer.id,
@@ -112,7 +110,7 @@ async function main() {
     create: { userId: friend.id },
   });
 
-  console.log('Seed complete:', { organizer: organizer.phoneE164, group: group.name });
+  console.log('Seed complete:', { organizer: organizer.appleUserId, group: group.name });
 }
 
 main()

@@ -82,14 +82,6 @@ enum BundleEnv {
   production
 }
 
-enum SubscriptionStatus {
-  trial
-  active
-  grace
-  expired
-  revoked
-}
-
 enum SupportTicketStatus {
   open
   in_progress
@@ -111,8 +103,8 @@ enum FeatureSuggestionStatus {
 
 model User {
   id           String    @id @default(uuid())
-  phoneE164    String?   @unique @map("phone_e164")
   appleUserId  String?   @unique @map("apple_user_id")
+  googleUserId String?   @unique @map("google_user_id")
   fullName     String?   @map("full_name")
   avatarUrl    String?   @map("avatar_url")
   email        String?
@@ -131,28 +123,11 @@ model User {
   notificationPref     NotificationPreference?
   notificationLogs     NotificationLog[]
   availability         Availability[]
-  subscriptions        Subscription[]
-  eventPasses          EventPass[]
   supportTickets       SupportTicket[]
   featureSuggestions   FeatureSuggestion[]
   analyticsEvents      AnalyticsEvent[]
 
   @@map("users")
-}
-
-model PhoneVerification {
-  id           String    @id @default(uuid())
-  phoneE164    String    @map("phone_e164")
-  codeHash     String    @map("code_hash")
-  attempts     Int       @default(0)
-  expiresAt    DateTime  @map("expires_at")
-  consumedAt   DateTime? @map("consumed_at")
-  sendCount    Int       @default(1) @map("send_count")
-  lastSentAt   DateTime  @default(now()) @map("last_sent_at")
-  createdAt    DateTime  @default(now()) @map("created_at")
-
-  @@index([phoneE164])
-  @@map("phone_verifications")
 }
 
 model RefreshToken {
@@ -220,7 +195,6 @@ model Membership {
   rsvps          Rsvp[]
   rsvpHistories  RsvpHistory[]
   waitlistEntries WaitlistEntry[]
-  eventCharges   EventCharge[]
 
   @@unique([groupId, userId])
   @@index([groupId])
@@ -246,8 +220,6 @@ model Event {
   notes              String?
   capacity           Int?
   minPlayers         Int?         @map("min_players")
-  costPerPerson      Int?         @map("cost_per_person")
-  currency           String?      @default("USD")
   waitlistEnabled    Boolean      @default(false) @map("waitlist_enabled")
   status             EventStatus  @default(open)
   recurringSeriesId  String?      @map("recurring_series_id")
@@ -266,8 +238,6 @@ model Event {
   rsvps           Rsvp[]
   rsvpHistories   RsvpHistory[]
   waitlistEntries WaitlistEntry[]
-  eventCharges    EventCharge[]
-  eventPasses     EventPass[]
 
   @@index([groupId])
   @@index([startsAt])
@@ -374,29 +344,6 @@ model Availability {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-// 3.6 Payments (tracking only)
-// ─────────────────────────────────────────────────────────────────────────
-
-model EventCharge {
-  id           String    @id @default(uuid())
-  eventId      String    @map("event_id")
-  membershipId String    @map("membership_id")
-  amount       Int
-  currency     String    @default("USD")
-  paid         Boolean   @default(false)
-  paidAt       DateTime? @map("paid_at")
-  markedBy     String?   @map("marked_by")
-  createdAt    DateTime  @default(now()) @map("created_at")
-  updatedAt    DateTime  @updatedAt @map("updated_at")
-
-  event      Event      @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  membership Membership @relation(fields: [membershipId], references: [id], onDelete: Cascade)
-
-  @@unique([eventId, membershipId])
-  @@map("event_charges")
-}
-
-// ─────────────────────────────────────────────────────────────────────────
 // 3.8 Notifications & devices
 // ─────────────────────────────────────────────────────────────────────────
 
@@ -450,47 +397,6 @@ model NotificationLog {
   @@index([userId, category])
   @@index([dedupeKey])
   @@map("notification_logs")
-}
-
-// ─────────────────────────────────────────────────────────────────────────
-// 3.9 Billing
-// ─────────────────────────────────────────────────────────────────────────
-
-model Subscription {
-  id                    String             @id @default(uuid())
-  userId                String             @map("user_id")
-  originalTransactionId String             @unique @map("original_transaction_id")
-  productId             String             @map("product_id")
-  status                SubscriptionStatus @default(trial)
-  expiresAt             DateTime           @map("expires_at")
-  autoRenew             Boolean            @default(true) @map("auto_renew")
-  environment           BundleEnv          @default(sandbox)
-  latestTransactionId   String?            @map("latest_transaction_id")
-  rawPayload            Json?              @map("raw_payload")
-  createdAt             DateTime           @default(now()) @map("created_at")
-  updatedAt             DateTime           @updatedAt @map("updated_at")
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([userId])
-  @@map("subscriptions")
-}
-
-model EventPass {
-  id            String    @id @default(uuid())
-  userId        String    @map("user_id")
-  eventId       String?   @map("event_id")
-  transactionId String    @unique @map("transaction_id")
-  redeemedAt    DateTime? @map("redeemed_at")
-  expiresAt     DateTime? @map("expires_at")
-  createdAt     DateTime  @default(now()) @map("created_at")
-  updatedAt     DateTime  @updatedAt @map("updated_at")
-
-  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-  event Event? @relation(fields: [eventId], references: [id])
-
-  @@index([userId])
-  @@map("event_passes")
 }
 
 // ─────────────────────────────────────────────────────────────────────────

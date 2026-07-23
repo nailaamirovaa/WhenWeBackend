@@ -25,10 +25,8 @@ import { RsvpModule } from './modules/rsvp/rsvp.module';
 import { RecurringModule } from './modules/recurring/recurring.module';
 import { WaitlistModule } from './modules/waitlist/waitlist.module';
 import { AvailabilityModule } from './modules/availability/availability.module';
-import { PaymentsModule } from './modules/payments/payments.module';
 import { StatsModule } from './modules/stats/stats.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
-import { BillingModule } from './modules/billing/billing.module';
 import { WebModule } from './modules/web/web.module';
 import { WidgetModule } from './modules/widget/widget.module';
 import { SupportModule } from './modules/support/support.module';
@@ -77,10 +75,8 @@ import { JobsModule } from './jobs/jobs.module';
     WaitlistModule,
     RecurringModule,
     AvailabilityModule,
-    PaymentsModule,
     StatsModule,
     NotificationsModule,
-    BillingModule,
     WebModule,
     WidgetModule,
     SupportModule,

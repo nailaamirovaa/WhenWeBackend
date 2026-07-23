@@ -22,7 +22,6 @@ export class JobsScheduler implements OnModuleInit {
     await this.upsert(JOB_NAMES.REMINDERS, 15 * 60_000);
     await this.upsert(JOB_NAMES.WAITLIST_SWEEP, 5 * 60_000);
     await this.upsert(JOB_NAMES.CONFIRMED_WATCHER, 5 * 60_000);
-    await this.upsert(JOB_NAMES.SUBSCRIPTION_RECONCILIATION, 6 * 3600_000);
     await this.upsert(JOB_NAMES.TOKEN_HYGIENE, 24 * 3600_000);
     await this.upsert(JOB_NAMES.STATS_ROLLUP, 24 * 3600_000);
     this.logger.log('Repeatable jobs scheduled.');

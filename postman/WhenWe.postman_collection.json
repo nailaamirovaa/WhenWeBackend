@@ -19,299 +19,6 @@
       "name": "1. Auth",
       "item": [
         {
-          "name": "Phone: Start Verification",
-          "request": {
-            "auth": {
-              "type": "noauth"
-            },
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"phone_e164\": \"{{phone_e164}}\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/auth/phone/start",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "auth",
-                "phone",
-                "start"
-              ]
-            },
-            "description": "Sends (logs, with the default console SMS provider) a 6-digit OTP. Check the API server log for `[DEV OTP] <phone> -> <code>` and paste the code into the `otp_code` environment variable before running Verify."
-          },
-          "response": [
-            {
-              "name": "Code sent",
-              "originalRequest": {
-                "auth": {
-                  "type": "noauth"
-                },
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"phone_e164\": \"{{phone_e164}}\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{base_url}}/api/v1/auth/phone/start",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "phone",
-                    "start"
-                  ]
-                },
-                "description": "Sends (logs, with the default console SMS provider) a 6-digit OTP. Check the API server log for `[DEV OTP] <phone> -> <code>` and paste the code into the `otp_code` environment variable before running Verify."
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"expires_in_seconds\": 600\n}"
-            },
-            {
-              "name": "Resend too soon",
-              "originalRequest": {
-                "auth": {
-                  "type": "noauth"
-                },
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"phone_e164\": \"{{phone_e164}}\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{base_url}}/api/v1/auth/phone/start",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "phone",
-                    "start"
-                  ]
-                },
-                "description": "Sends (logs, with the default console SMS provider) a 6-digit OTP. Check the API server log for `[DEV OTP] <phone> -> <code>` and paste the code into the `otp_code` environment variable before running Verify."
-              },
-              "status": "Too Many Requests",
-              "code": 429,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"error\": {\n    \"code\": \"rate_limited\",\n    \"message\": \"Please wait 24s before requesting another code.\"\n  },\n  \"request_id\": \"8a00405e-e531-4474-8d32-cede707cf6a1\"\n}"
-            }
-          ]
-        },
-        {
-          "name": "Phone: Verify Code",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "if (pm.response.code === 200) {",
-                  "  const body = pm.response.json();",
-                  "  pm.environment.set('access_token', body.tokens.access_token);",
-                  "  pm.environment.set('refresh_token', body.tokens.refresh_token);",
-                  "  pm.environment.set('user_id', body.user.id);",
-                  "  console.log('Saved access_token / refresh_token / user_id');",
-                  "}"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "auth": {
-              "type": "noauth"
-            },
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"phone_e164\": \"{{phone_e164}}\",\n  \"code\": \"{{otp_code}}\",\n  \"device_id\": \"{{device_id}}\",\n  \"platform\": \"ios\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/auth/phone/verify",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "auth",
-                "phone",
-                "verify"
-              ]
-            },
-            "description": "On success, auto-saves access_token/refresh_token/user_id for every other request in this collection."
-          },
-          "response": [
-            {
-              "name": "Verified — new user",
-              "originalRequest": {
-                "auth": {
-                  "type": "noauth"
-                },
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"phone_e164\": \"{{phone_e164}}\",\n  \"code\": \"{{otp_code}}\",\n  \"device_id\": \"{{device_id}}\",\n  \"platform\": \"ios\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{base_url}}/api/v1/auth/phone/verify",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "phone",
-                    "verify"
-                  ]
-                },
-                "description": "On success, auto-saves access_token/refresh_token/user_id for every other request in this collection."
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"user\": {\n    \"id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n    \"phone_e164\": \"+15551234567\",\n    \"apple_user_id\": null,\n    \"full_name\": \"Alex Organizer\",\n    \"avatar_url\": null,\n    \"email\": null,\n    \"locale\": \"en\",\n    \"time_zone\": \"America/New_York\",\n    \"is_pro\": false,\n    \"created_at\": \"2026-07-23T07:42:38.190Z\",\n    \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n    \"deleted_at\": null\n  },\n  \"is_new\": true,\n  \"tokens\": {\n    \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5ZDNmMWEy...\",\n    \"refresh_token\": \"62033ccb-3ad1-4854-8866-9f1702051255.GmqQVLcxf5bEivC6u7-mweoLtpOHBBymgWBxbub-YiJ0\",\n    \"expires_in\": 900\n  }\n}"
-            },
-            {
-              "name": "Incorrect code",
-              "originalRequest": {
-                "auth": {
-                  "type": "noauth"
-                },
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"phone_e164\": \"{{phone_e164}}\",\n  \"code\": \"{{otp_code}}\",\n  \"device_id\": \"{{device_id}}\",\n  \"platform\": \"ios\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{base_url}}/api/v1/auth/phone/verify",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "phone",
-                    "verify"
-                  ]
-                },
-                "description": "On success, auto-saves access_token/refresh_token/user_id for every other request in this collection."
-              },
-              "status": "Unprocessable Entity",
-              "code": 422,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"error\": {\n    \"code\": \"validation_error\",\n    \"message\": \"Incorrect code.\"\n  },\n  \"request_id\": \"8a00405e-e531-4474-8d32-cede707cf6a1\"\n}"
-            }
-          ]
-        },
-        {
           "name": "Sign in with Apple",
           "request": {
             "auth": {
@@ -394,7 +101,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"user\": {\n    \"id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n    \"phone_e164\": null,\n    \"apple_user_id\": \"001234.abcd5678ef90.1234\",\n    \"full_name\": \"Alex Organizer\",\n    \"avatar_url\": null,\n    \"email\": \"alex@privaterelay.appleid.com\",\n    \"locale\": \"en\",\n    \"time_zone\": \"America/New_York\",\n    \"is_pro\": false,\n    \"created_at\": \"2026-07-23T07:42:38.190Z\",\n    \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n    \"deleted_at\": null\n  },\n  \"is_new\": true,\n  \"tokens\": {\n    \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5ZDNmMWEy...\",\n    \"refresh_token\": \"8f4b2a1c-6d3e-4f5a-9b0c-1d2e3f4a5b6c.h7T9kLmN2pQr4sVwXyZ\",\n    \"expires_in\": 900\n  }\n}"
+              "body": "{\n  \"user\": {\n    \"id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n    \"apple_user_id\": \"001234.abcd5678ef90.1234\",\n    \"full_name\": \"Alex Organizer\",\n    \"avatar_url\": null,\n    \"email\": \"alex@privaterelay.appleid.com\",\n    \"locale\": \"en\",\n    \"time_zone\": \"America/New_York\",\n    \"is_pro\": false,\n    \"created_at\": \"2026-07-23T07:42:38.190Z\",\n    \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n    \"deleted_at\": null\n  },\n  \"is_new\": true,\n  \"tokens\": {\n    \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5ZDNmMWEy...\",\n    \"refresh_token\": \"8f4b2a1c-6d3e-4f5a-9b0c-1d2e3f4a5b6c.h7T9kLmN2pQr4sVwXyZ\",\n    \"expires_in\": 900\n  }\n}"
             },
             {
               "name": "Invalid identity token",
@@ -443,6 +150,157 @@
               ],
               "cookie": [],
               "body": "{\n  \"error\": {\n    \"code\": \"validation_error\",\n    \"message\": \"Invalid Apple identity token.\",\n    \"details\": {\n      \"reason\": \"signature verification failed\"\n    }\n  },\n  \"request_id\": \"8a00405e-e531-4474-8d32-cede707cf6a1\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Sign in with Google",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_token\": \"<paste a real Google Sign-In id_token here>\",\n  \"full_name\": \"Alex Organizer\",\n  \"device_id\": \"{{device_id}}\",\n  \"platform\": \"ios\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/google",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "google"
+              ]
+            },
+            "description": "Requires a real Google Sign-In id_token (from a device/simulator or the Google Sign-In SDK) — the server verifies it against Google's live JWKS."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  pm.environment.set('access_token', body.tokens.access_token);",
+                  "  pm.environment.set('refresh_token', body.tokens.refresh_token);",
+                  "  pm.environment.set('user_id', body.user.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Verified",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id_token\": \"<paste a real Google Sign-In id_token here>\",\n  \"full_name\": \"Alex Organizer\",\n  \"device_id\": \"{{device_id}}\",\n  \"platform\": \"ios\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/auth/google",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "google"
+                  ]
+                },
+                "description": "Requires a real Google Sign-In id_token (from a device/simulator or the Google Sign-In SDK) — the server verifies it against Google's live JWKS."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"user\": {\n    \"id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n    \"apple_user_id\": null,\n    \"google_user_id\": \"109876543210987654321\",\n    \"full_name\": \"Alex Organizer\",\n    \"avatar_url\": \"https://lh3.googleusercontent.com/a/photo.jpg\",\n    \"email\": \"alex@gmail.com\",\n    \"locale\": \"en\",\n    \"time_zone\": \"America/New_York\",\n    \"is_pro\": false,\n    \"created_at\": \"2026-07-23T07:42:38.190Z\",\n    \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n    \"deleted_at\": null\n  },\n  \"is_new\": true,\n  \"tokens\": {\n    \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5ZDNmMWEy...\",\n    \"refresh_token\": \"3f2a1b0c-9d8e-4f7a-6b5c-4d3e2f1a0b9c.qR8sT9uVwXyZ1234567890abcdef\",\n    \"expires_in\": 900\n  }\n}"
+            },
+            {
+              "name": "Invalid identity token",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id_token\": \"<paste a real Google Sign-In id_token here>\",\n  \"full_name\": \"Alex Organizer\",\n  \"device_id\": \"{{device_id}}\",\n  \"platform\": \"ios\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/auth/google",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "google"
+                  ]
+                },
+                "description": "Requires a real Google Sign-In id_token (from a device/simulator or the Google Sign-In SDK) — the server verifies it against Google's live JWKS."
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"validation_error\",\n    \"message\": \"Invalid Google identity token.\",\n    \"details\": {\n      \"reason\": \"signature verification failed\"\n    }\n  },\n  \"request_id\": \"8a00405e-e531-4474-8d32-cede707cf6a1\"\n}"
             }
           ]
         },
@@ -731,7 +589,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"phone_e164\": \"+15551234567\",\n  \"apple_user_id\": null,\n  \"full_name\": \"Alex Organizer\",\n  \"avatar_url\": null,\n  \"email\": null,\n  \"locale\": \"en\",\n  \"time_zone\": \"America/New_York\",\n  \"is_pro\": false,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null,\n  \"counts\": {\n    \"owned_groups\": 1,\n    \"events_going\": 3\n  }\n}"
+              "body": "{\n  \"id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"apple_user_id\": null,\n  \"full_name\": \"Alex Organizer\",\n  \"avatar_url\": null,\n  \"email\": null,\n  \"locale\": \"en\",\n  \"time_zone\": \"America/New_York\",\n  \"is_pro\": false,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null,\n  \"counts\": {\n    \"owned_groups\": 1,\n    \"events_going\": 3\n  }\n}"
             }
           ]
         },
@@ -810,7 +668,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"phone_e164\": \"+15551234567\",\n  \"apple_user_id\": null,\n  \"full_name\": \"Alex Organizer\",\n  \"avatar_url\": null,\n  \"email\": null,\n  \"locale\": \"en\",\n  \"time_zone\": \"America/New_York\",\n  \"is_pro\": false,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null\n}"
+              "body": "{\n  \"id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"apple_user_id\": null,\n  \"full_name\": \"Alex Organizer\",\n  \"avatar_url\": null,\n  \"email\": null,\n  \"locale\": \"en\",\n  \"time_zone\": \"America/New_York\",\n  \"is_pro\": false,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null\n}"
             }
           ]
         },
@@ -1054,7 +912,7 @@
                 }
               ],
               "cookie": [],
-              "body": "[\n  {\n    \"id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n    \"name\": \"Sunday Football\",\n    \"activity_type\": \"football\",\n    \"activity_label\": null,\n    \"emoji\": \"⚽️\",\n    \"photo_url\": null,\n    \"owner_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n    \"default_time_zone\": \"America/New_York\",\n    \"invite_code\": \"QxwidSie5J\",\n    \"archived_at\": null,\n    \"created_at\": \"2026-07-23T07:42:38.190Z\",\n    \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n    \"deleted_at\": null,\n    \"next_event\": {\n      \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n      \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n      \"title\": null,\n      \"activity_type\": \"football\",\n      \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n      \"time_zone\": \"UTC\",\n      \"duration_min\": 90,\n      \"location_name\": \"Riverside Pitch\",\n      \"location_address\": null,\n      \"lat\": null,\n      \"lng\": null,\n      \"notes\": null,\n      \"capacity\": 10,\n      \"min_players\": 2,\n      \"cost_per_person\": 500,\n      \"currency\": \"USD\",\n      \"waitlist_enabled\": true,\n      \"status\": \"open\",\n      \"recurring_series_id\": null,\n      \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n      \"share_slug\": \"CVij4Z6RC6TK\",\n      \"completed_at\": null,\n      \"cancelled_at\": null,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n      \"deleted_at\": null\n    }\n  }\n]"
+              "body": "[\n  {\n    \"id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n    \"name\": \"Sunday Football\",\n    \"activity_type\": \"football\",\n    \"activity_label\": null,\n    \"emoji\": \"⚽️\",\n    \"photo_url\": null,\n    \"owner_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n    \"default_time_zone\": \"America/New_York\",\n    \"invite_code\": \"QxwidSie5J\",\n    \"archived_at\": null,\n    \"created_at\": \"2026-07-23T07:42:38.190Z\",\n    \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n    \"deleted_at\": null,\n    \"next_event\": {\n      \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n      \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n      \"title\": null,\n      \"activity_type\": \"football\",\n      \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n      \"time_zone\": \"UTC\",\n      \"duration_min\": 90,\n      \"location_name\": \"Riverside Pitch\",\n      \"location_address\": null,\n      \"lat\": null,\n      \"lng\": null,\n      \"notes\": null,\n      \"capacity\": 10,\n      \"min_players\": 2,\n      \"waitlist_enabled\": true,\n      \"status\": \"open\",\n      \"recurring_series_id\": null,\n      \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n      \"share_slug\": \"CVij4Z6RC6TK\",\n      \"completed_at\": null,\n      \"cancelled_at\": null,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n      \"deleted_at\": null\n    }\n  }\n]"
             }
           ]
         },
@@ -1119,7 +977,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"name\": \"Sunday Football\",\n  \"activity_type\": \"football\",\n  \"activity_label\": null,\n  \"emoji\": \"⚽️\",\n  \"photo_url\": null,\n  \"owner_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"default_time_zone\": \"America/New_York\",\n  \"invite_code\": \"QxwidSie5J\",\n  \"archived_at\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null,\n  \"members\": [\n    {\n      \"id\": \"42b49369-436f-4303-b243-423f4df404e9\",\n      \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n      \"user_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n      \"display_name\": \"Alex Organizer\",\n      \"role\": \"organizer\",\n      \"status\": \"active\",\n      \"joined_via\": \"app\",\n      \"avatar_url\": null,\n      \"member_token_id\": null,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n    },\n    {\n      \"id\": \"ae5de9cf-8d9c-4b51-bfa7-8993e5e1be46\",\n      \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n      \"user_id\": \"b2a1c3d4-5e6f-4a7b-8c9d-0e1f2a3b4c5d\",\n      \"display_name\": \"Sam Friend\",\n      \"role\": \"member\",\n      \"status\": \"active\",\n      \"joined_via\": \"app\",\n      \"avatar_url\": null,\n      \"member_token_id\": null,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n    }\n  ],\n  \"upcoming_events\": [\n    {\n      \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n      \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n      \"title\": null,\n      \"activity_type\": \"football\",\n      \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n      \"time_zone\": \"UTC\",\n      \"duration_min\": 90,\n      \"location_name\": \"Riverside Pitch\",\n      \"location_address\": null,\n      \"lat\": null,\n      \"lng\": null,\n      \"notes\": null,\n      \"capacity\": 10,\n      \"min_players\": 2,\n      \"cost_per_person\": 500,\n      \"currency\": \"USD\",\n      \"waitlist_enabled\": true,\n      \"status\": \"open\",\n      \"recurring_series_id\": null,\n      \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n      \"share_slug\": \"CVij4Z6RC6TK\",\n      \"completed_at\": null,\n      \"cancelled_at\": null,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n      \"deleted_at\": null\n    }\n  ]\n}"
+              "body": "{\n  \"id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"name\": \"Sunday Football\",\n  \"activity_type\": \"football\",\n  \"activity_label\": null,\n  \"emoji\": \"⚽️\",\n  \"photo_url\": null,\n  \"owner_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"default_time_zone\": \"America/New_York\",\n  \"invite_code\": \"QxwidSie5J\",\n  \"archived_at\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null,\n  \"members\": [\n    {\n      \"id\": \"42b49369-436f-4303-b243-423f4df404e9\",\n      \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n      \"user_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n      \"display_name\": \"Alex Organizer\",\n      \"role\": \"organizer\",\n      \"status\": \"active\",\n      \"joined_via\": \"app\",\n      \"avatar_url\": null,\n      \"member_token_id\": null,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n    },\n    {\n      \"id\": \"ae5de9cf-8d9c-4b51-bfa7-8993e5e1be46\",\n      \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n      \"user_id\": \"b2a1c3d4-5e6f-4a7b-8c9d-0e1f2a3b4c5d\",\n      \"display_name\": \"Sam Friend\",\n      \"role\": \"member\",\n      \"status\": \"active\",\n      \"joined_via\": \"app\",\n      \"avatar_url\": null,\n      \"member_token_id\": null,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n    }\n  ],\n  \"upcoming_events\": [\n    {\n      \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n      \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n      \"title\": null,\n      \"activity_type\": \"football\",\n      \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n      \"time_zone\": \"UTC\",\n      \"duration_min\": 90,\n      \"location_name\": \"Riverside Pitch\",\n      \"location_address\": null,\n      \"lat\": null,\n      \"lng\": null,\n      \"notes\": null,\n      \"capacity\": 10,\n      \"min_players\": 2,\n      \"waitlist_enabled\": true,\n      \"status\": \"open\",\n      \"recurring_series_id\": null,\n      \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n      \"share_slug\": \"CVij4Z6RC6TK\",\n      \"completed_at\": null,\n      \"cancelled_at\": null,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n      \"deleted_at\": null\n    }\n  ]\n}"
             }
           ]
         },
@@ -1659,7 +1517,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"cost_per_person\": 500,\n  \"currency\": \"USD\",\n  \"waitlist_enabled\": true\n}",
+              "raw": "{\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"waitlist_enabled\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1694,7 +1552,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"cost_per_person\": 500,\n  \"currency\": \"USD\",\n  \"waitlist_enabled\": true\n}",
+                  "raw": "{\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"waitlist_enabled\": true\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1726,7 +1584,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"title\": null,\n  \"activity_type\": \"football\",\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"location_address\": null,\n  \"lat\": null,\n  \"lng\": null,\n  \"notes\": null,\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"cost_per_person\": 500,\n  \"currency\": \"USD\",\n  \"waitlist_enabled\": true,\n  \"status\": \"open\",\n  \"recurring_series_id\": null,\n  \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"share_slug\": \"CVij4Z6RC6TK\",\n  \"completed_at\": null,\n  \"cancelled_at\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null,\n  \"share_card\": {\n    \"title\": null,\n    \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n    \"location_name\": \"Riverside Pitch\",\n    \"deep_link\": \"whenwe://event/c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n    \"share_url\": \"http://localhost:3000/w/CVij4Z6RC6TK\",\n    \"og_image_url\": \"http://localhost:3000/og/event/CVij4Z6RC6TK.png\"\n  }\n}"
+              "body": "{\n  \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"title\": null,\n  \"activity_type\": \"football\",\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"location_address\": null,\n  \"lat\": null,\n  \"lng\": null,\n  \"notes\": null,\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"waitlist_enabled\": true,\n  \"status\": \"open\",\n  \"recurring_series_id\": null,\n  \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"share_slug\": \"CVij4Z6RC6TK\",\n  \"completed_at\": null,\n  \"cancelled_at\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null,\n  \"share_card\": {\n    \"title\": null,\n    \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n    \"location_name\": \"Riverside Pitch\",\n    \"deep_link\": \"whenwe://event/c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n    \"share_url\": \"http://localhost:3000/w/CVij4Z6RC6TK\",\n    \"og_image_url\": \"http://localhost:3000/og/event/CVij4Z6RC6TK.png\"\n  }\n}"
             },
             {
               "name": "Created — repeat-event nudge",
@@ -1740,7 +1598,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"cost_per_person\": 500,\n  \"currency\": \"USD\",\n  \"waitlist_enabled\": true\n}",
+                  "raw": "{\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"waitlist_enabled\": true\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1772,7 +1630,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"title\": null,\n  \"activity_type\": \"football\",\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"location_address\": null,\n  \"lat\": null,\n  \"lng\": null,\n  \"notes\": null,\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"cost_per_person\": 500,\n  \"currency\": \"USD\",\n  \"waitlist_enabled\": true,\n  \"status\": \"open\",\n  \"recurring_series_id\": null,\n  \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"share_slug\": \"CVij4Z6RC6TK\",\n  \"completed_at\": null,\n  \"cancelled_at\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null,\n  \"share_card\": {\n    \"title\": null,\n    \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n    \"location_name\": \"Riverside Pitch\",\n    \"deep_link\": \"whenwe://event/c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n    \"share_url\": \"http://localhost:3000/w/CVij4Z6RC6TK\",\n    \"og_image_url\": \"http://localhost:3000/og/event/CVij4Z6RC6TK.png\"\n  },\n  \"paywall_trigger\": \"repeat_event\",\n  \"suggest_recurring\": true\n}"
+              "body": "{\n  \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"title\": null,\n  \"activity_type\": \"football\",\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"location_address\": null,\n  \"lat\": null,\n  \"lng\": null,\n  \"notes\": null,\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"waitlist_enabled\": true,\n  \"status\": \"open\",\n  \"recurring_series_id\": null,\n  \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"share_slug\": \"CVij4Z6RC6TK\",\n  \"completed_at\": null,\n  \"cancelled_at\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null,\n  \"share_card\": {\n    \"title\": null,\n    \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n    \"location_name\": \"Riverside Pitch\",\n    \"deep_link\": \"whenwe://event/c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n    \"share_url\": \"http://localhost:3000/w/CVij4Z6RC6TK\",\n    \"og_image_url\": \"http://localhost:3000/og/event/CVij4Z6RC6TK.png\"\n  },\n  \"paywall_trigger\": \"repeat_event\",\n  \"suggest_recurring\": true\n}"
             }
           ]
         },
@@ -1831,7 +1689,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"data\": [\n    {\n      \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n      \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n      \"title\": null,\n      \"activity_type\": \"football\",\n      \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n      \"time_zone\": \"UTC\",\n      \"duration_min\": 90,\n      \"location_name\": \"Riverside Pitch\",\n      \"location_address\": null,\n      \"lat\": null,\n      \"lng\": null,\n      \"notes\": null,\n      \"capacity\": 10,\n      \"min_players\": 2,\n      \"cost_per_person\": 500,\n      \"currency\": \"USD\",\n      \"waitlist_enabled\": true,\n      \"status\": \"open\",\n      \"recurring_series_id\": null,\n      \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n      \"share_slug\": \"CVij4Z6RC6TK\",\n      \"completed_at\": null,\n      \"cancelled_at\": null,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n      \"deleted_at\": null\n    }\n  ],\n  \"next_cursor\": null\n}"
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n      \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n      \"title\": null,\n      \"activity_type\": \"football\",\n      \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n      \"time_zone\": \"UTC\",\n      \"duration_min\": 90,\n      \"location_name\": \"Riverside Pitch\",\n      \"location_address\": null,\n      \"lat\": null,\n      \"lng\": null,\n      \"notes\": null,\n      \"capacity\": 10,\n      \"min_players\": 2,\n      \"waitlist_enabled\": true,\n      \"status\": \"open\",\n      \"recurring_series_id\": null,\n      \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n      \"share_slug\": \"CVij4Z6RC6TK\",\n      \"completed_at\": null,\n      \"cancelled_at\": null,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n      \"deleted_at\": null\n    }\n  ],\n  \"next_cursor\": null\n}"
             }
           ]
         },
@@ -1882,7 +1740,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"title\": null,\n  \"activity_type\": \"football\",\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"location_address\": null,\n  \"lat\": null,\n  \"lng\": null,\n  \"notes\": null,\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"cost_per_person\": 500,\n  \"currency\": \"USD\",\n  \"waitlist_enabled\": true,\n  \"status\": \"confirmed\",\n  \"recurring_series_id\": null,\n  \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"share_slug\": \"CVij4Z6RC6TK\",\n  \"completed_at\": null,\n  \"cancelled_at\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null,\n  \"counts\": {\n    \"going\": 2,\n    \"maybe\": 0,\n    \"not_going\": 0,\n    \"waiting\": 0\n  },\n  \"rsvps\": [\n    {\n      \"id\": \"2e4bcd67-d9dc-4bc9-80b3-e600ef98da25\",\n      \"event_id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n      \"membership_id\": \"ae5de9cf-8d9c-4b51-bfa7-8993e5e1be46\",\n      \"response\": \"going\",\n      \"responded_at\": \"2026-07-23T07:42:38.190Z\",\n      \"source\": \"app\",\n      \"guest_count\": 0,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n    },\n    {\n      \"id\": \"693ac6d0-8331-4541-821a-d5d6bb27cbc6\",\n      \"event_id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n      \"membership_id\": \"81bbc23e-f24f-4444-9dde-e6d6e90852dc\",\n      \"response\": \"going\",\n      \"responded_at\": \"2026-07-23T07:42:38.190Z\",\n      \"source\": \"app\",\n      \"guest_count\": 0,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n    }\n  ],\n  \"costs_visible\": false,\n  \"share_card\": {\n    \"title\": null,\n    \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n    \"location_name\": \"Riverside Pitch\",\n    \"deep_link\": \"whenwe://event/c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n    \"share_url\": \"http://localhost:3000/w/CVij4Z6RC6TK\",\n    \"og_image_url\": \"http://localhost:3000/og/event/CVij4Z6RC6TK.png\"\n  }\n}"
+              "body": "{\n  \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"title\": null,\n  \"activity_type\": \"football\",\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"location_address\": null,\n  \"lat\": null,\n  \"lng\": null,\n  \"notes\": null,\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"waitlist_enabled\": true,\n  \"status\": \"confirmed\",\n  \"recurring_series_id\": null,\n  \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"share_slug\": \"CVij4Z6RC6TK\",\n  \"completed_at\": null,\n  \"cancelled_at\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null,\n  \"counts\": {\n    \"going\": 2,\n    \"maybe\": 0,\n    \"not_going\": 0,\n    \"waiting\": 0\n  },\n  \"rsvps\": [\n    {\n      \"id\": \"2e4bcd67-d9dc-4bc9-80b3-e600ef98da25\",\n      \"event_id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n      \"membership_id\": \"ae5de9cf-8d9c-4b51-bfa7-8993e5e1be46\",\n      \"response\": \"going\",\n      \"responded_at\": \"2026-07-23T07:42:38.190Z\",\n      \"source\": \"app\",\n      \"guest_count\": 0,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n    },\n    {\n      \"id\": \"693ac6d0-8331-4541-821a-d5d6bb27cbc6\",\n      \"event_id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n      \"membership_id\": \"81bbc23e-f24f-4444-9dde-e6d6e90852dc\",\n      \"response\": \"going\",\n      \"responded_at\": \"2026-07-23T07:42:38.190Z\",\n      \"source\": \"app\",\n      \"guest_count\": 0,\n      \"created_at\": \"2026-07-23T07:42:38.190Z\",\n      \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n    }\n  ],\n  \"costs_visible\": false,\n  \"share_card\": {\n    \"title\": null,\n    \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n    \"location_name\": \"Riverside Pitch\",\n    \"deep_link\": \"whenwe://event/c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n    \"share_url\": \"http://localhost:3000/w/CVij4Z6RC6TK\",\n    \"og_image_url\": \"http://localhost:3000/og/event/CVij4Z6RC6TK.png\"\n  }\n}"
             }
           ]
         },
@@ -1961,7 +1819,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"title\": null,\n  \"activity_type\": \"football\",\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch (Field 2)\",\n  \"location_address\": null,\n  \"lat\": null,\n  \"lng\": null,\n  \"notes\": \"Bring both jerseys\",\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"cost_per_person\": 500,\n  \"currency\": \"USD\",\n  \"waitlist_enabled\": true,\n  \"status\": \"open\",\n  \"recurring_series_id\": null,\n  \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"share_slug\": \"CVij4Z6RC6TK\",\n  \"completed_at\": null,\n  \"cancelled_at\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null\n}"
+              "body": "{\n  \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"title\": null,\n  \"activity_type\": \"football\",\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch (Field 2)\",\n  \"location_address\": null,\n  \"lat\": null,\n  \"lng\": null,\n  \"notes\": \"Bring both jerseys\",\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"waitlist_enabled\": true,\n  \"status\": \"open\",\n  \"recurring_series_id\": null,\n  \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"share_slug\": \"CVij4Z6RC6TK\",\n  \"completed_at\": null,\n  \"cancelled_at\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null\n}"
             }
           ]
         },
@@ -2012,7 +1870,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"title\": null,\n  \"activity_type\": \"football\",\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"location_address\": null,\n  \"lat\": null,\n  \"lng\": null,\n  \"notes\": null,\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"cost_per_person\": 500,\n  \"currency\": \"USD\",\n  \"waitlist_enabled\": true,\n  \"status\": \"cancelled\",\n  \"recurring_series_id\": null,\n  \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"share_slug\": \"CVij4Z6RC6TK\",\n  \"completed_at\": null,\n  \"cancelled_at\": \"2026-07-23T07:42:38.190Z\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null\n}"
+              "body": "{\n  \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"title\": null,\n  \"activity_type\": \"football\",\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"location_address\": null,\n  \"lat\": null,\n  \"lng\": null,\n  \"notes\": null,\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"waitlist_enabled\": true,\n  \"status\": \"cancelled\",\n  \"recurring_series_id\": null,\n  \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"share_slug\": \"CVij4Z6RC6TK\",\n  \"completed_at\": null,\n  \"cancelled_at\": \"2026-07-23T07:42:38.190Z\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null\n}"
             }
           ]
         },
@@ -2063,7 +1921,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"title\": null,\n  \"activity_type\": \"football\",\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"location_address\": null,\n  \"lat\": null,\n  \"lng\": null,\n  \"notes\": null,\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"cost_per_person\": 500,\n  \"currency\": \"USD\",\n  \"waitlist_enabled\": true,\n  \"status\": \"completed\",\n  \"recurring_series_id\": null,\n  \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"share_slug\": \"CVij4Z6RC6TK\",\n  \"completed_at\": \"2026-07-23T07:42:38.190Z\",\n  \"cancelled_at\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null\n}"
+              "body": "{\n  \"id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"title\": null,\n  \"activity_type\": \"football\",\n  \"starts_at\": \"2026-09-01T19:00:00.000Z\",\n  \"time_zone\": \"UTC\",\n  \"duration_min\": 90,\n  \"location_name\": \"Riverside Pitch\",\n  \"location_address\": null,\n  \"lat\": null,\n  \"lng\": null,\n  \"notes\": null,\n  \"capacity\": 10,\n  \"min_players\": 2,\n  \"waitlist_enabled\": true,\n  \"status\": \"completed\",\n  \"recurring_series_id\": null,\n  \"created_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"share_slug\": \"CVij4Z6RC6TK\",\n  \"completed_at\": \"2026-07-23T07:42:38.190Z\",\n  \"cancelled_at\": null,\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"deleted_at\": null\n}"
             }
           ]
         }
@@ -2490,7 +2348,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"weekdays\": [1],\n  \"time\": \"20:00\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"ask_offset\": \"3d\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"cost_per_person\": 500,\n    \"currency\": \"USD\",\n    \"waitlist_enabled\": true\n  }\n}",
+              "raw": "{\n  \"weekdays\": [\n    1\n  ],\n  \"time\": \"20:00\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"ask_offset\": \"3d\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"waitlist_enabled\": true\n  }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2525,7 +2383,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"weekdays\": [1],\n  \"time\": \"20:00\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"ask_offset\": \"3d\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"cost_per_person\": 500,\n    \"currency\": \"USD\",\n    \"waitlist_enabled\": true\n  }\n}",
+                  "raw": "{\n  \"weekdays\": [\n    1\n  ],\n  \"time\": \"20:00\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"ask_offset\": \"3d\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"waitlist_enabled\": true\n  }\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2557,7 +2415,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": \"7f0a5c2e-1234-4abc-9def-0987654321ab\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"rrule\": null,\n  \"weekdays\": [\n    1\n  ],\n  \"time\": \"20:00\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"cost_per_person\": 500,\n    \"currency\": \"USD\",\n    \"waitlist_enabled\": true\n  },\n  \"ask_offset\": \"3d\",\n  \"active\": true,\n  \"next_run_at\": \"2026-07-27T20:00:00.000Z\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"preview_dates\": [\n    \"2026-07-27T20:00:00.000Z\",\n    \"2026-08-03T20:00:00.000Z\",\n    \"2026-08-10T20:00:00.000Z\"\n  ]\n}"
+              "body": "{\n  \"id\": \"7f0a5c2e-1234-4abc-9def-0987654321ab\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"rrule\": null,\n  \"weekdays\": [\n    1\n  ],\n  \"time\": \"20:00\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"waitlist_enabled\": true\n  },\n  \"ask_offset\": \"3d\",\n  \"active\": true,\n  \"next_run_at\": \"2026-07-27T20:00:00.000Z\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"preview_dates\": [\n    \"2026-07-27T20:00:00.000Z\",\n    \"2026-08-03T20:00:00.000Z\",\n    \"2026-08-10T20:00:00.000Z\"\n  ]\n}"
             },
             {
               "name": "Free tier blocked",
@@ -2571,7 +2429,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"weekdays\": [1],\n  \"time\": \"20:00\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"ask_offset\": \"3d\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"cost_per_person\": 500,\n    \"currency\": \"USD\",\n    \"waitlist_enabled\": true\n  }\n}",
+                  "raw": "{\n  \"weekdays\": [\n    1\n  ],\n  \"time\": \"20:00\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"ask_offset\": \"3d\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"waitlist_enabled\": true\n  }\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2652,7 +2510,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": \"7f0a5c2e-1234-4abc-9def-0987654321ab\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"rrule\": null,\n  \"weekdays\": [\n    1\n  ],\n  \"time\": \"20:00\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"cost_per_person\": 500,\n    \"currency\": \"USD\",\n    \"waitlist_enabled\": true\n  },\n  \"ask_offset\": \"3d\",\n  \"active\": true,\n  \"next_run_at\": \"2026-07-27T20:00:00.000Z\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"preview_dates\": [\n    \"2026-07-27T20:00:00.000Z\",\n    \"2026-08-03T20:00:00.000Z\",\n    \"2026-08-10T20:00:00.000Z\"\n  ]\n}"
+              "body": "{\n  \"id\": \"7f0a5c2e-1234-4abc-9def-0987654321ab\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"rrule\": null,\n  \"weekdays\": [\n    1\n  ],\n  \"time\": \"20:00\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"waitlist_enabled\": true\n  },\n  \"ask_offset\": \"3d\",\n  \"active\": true,\n  \"next_run_at\": \"2026-07-27T20:00:00.000Z\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\",\n  \"preview_dates\": [\n    \"2026-07-27T20:00:00.000Z\",\n    \"2026-08-03T20:00:00.000Z\",\n    \"2026-08-10T20:00:00.000Z\"\n  ]\n}"
             }
           ]
         },
@@ -2731,7 +2589,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": \"7f0a5c2e-1234-4abc-9def-0987654321ab\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"rrule\": null,\n  \"weekdays\": [\n    1\n  ],\n  \"time\": \"19:30\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"cost_per_person\": 500,\n    \"currency\": \"USD\",\n    \"waitlist_enabled\": true\n  },\n  \"ask_offset\": \"3d\",\n  \"active\": true,\n  \"next_run_at\": \"2026-07-27T19:30:00.000Z\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n}"
+              "body": "{\n  \"id\": \"7f0a5c2e-1234-4abc-9def-0987654321ab\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"rrule\": null,\n  \"weekdays\": [\n    1\n  ],\n  \"time\": \"19:30\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"waitlist_enabled\": true\n  },\n  \"ask_offset\": \"3d\",\n  \"active\": true,\n  \"next_run_at\": \"2026-07-27T19:30:00.000Z\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n}"
             }
           ]
         },
@@ -2780,7 +2638,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": \"7f0a5c2e-1234-4abc-9def-0987654321ab\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"rrule\": null,\n  \"weekdays\": [\n    1\n  ],\n  \"time\": \"20:00\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"cost_per_person\": 500,\n    \"currency\": \"USD\",\n    \"waitlist_enabled\": true\n  },\n  \"ask_offset\": \"3d\",\n  \"active\": false,\n  \"next_run_at\": \"2026-07-27T20:00:00.000Z\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n}"
+              "body": "{\n  \"id\": \"7f0a5c2e-1234-4abc-9def-0987654321ab\",\n  \"group_id\": \"af7c51b6-7d09-4385-a7d1-f5853c0af4da\",\n  \"rrule\": null,\n  \"weekdays\": [\n    1\n  ],\n  \"time\": \"20:00\",\n  \"interval\": 1,\n  \"time_zone\": \"UTC\",\n  \"template\": {\n    \"duration_min\": 90,\n    \"location_name\": \"Riverside Pitch\",\n    \"capacity\": 10,\n    \"min_players\": 2,\n    \"waitlist_enabled\": true\n  },\n  \"ask_offset\": \"3d\",\n  \"active\": false,\n  \"next_run_at\": \"2026-07-27T20:00:00.000Z\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n}"
             }
           ]
         }
@@ -2977,179 +2835,7 @@
       ]
     },
     {
-      "name": "9. Payments (Pro / Event Pass)",
-      "item": [
-        {
-          "name": "Get Settlement Summary",
-          "request": {
-            "method": "GET",
-            "url": {
-              "raw": "{{base_url}}/api/v1/events/{{event_id}}/costs",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "events",
-                "{{event_id}}",
-                "costs"
-              ]
-            },
-            "description": "Requires the event to be Pro-unlocked (group owner is Pro, or a valid Event Pass is bound to this event)."
-          },
-          "response": [
-            {
-              "name": "Settlement",
-              "originalRequest": {
-                "method": "GET",
-                "url": {
-                  "raw": "{{base_url}}/api/v1/events/{{event_id}}/costs",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "events",
-                    "{{event_id}}",
-                    "costs"
-                  ]
-                },
-                "description": "Requires the event to be Pro-unlocked (group owner is Pro, or a valid Event Pass is bound to this event)."
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"event_id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"currency\": \"USD\",\n  \"expected_total\": 1000,\n  \"collected_total\": 500,\n  \"outstanding_total\": 500,\n  \"members\": [\n    {\n      \"membership_id\": \"42b49369-436f-4303-b243-423f4df404e9\",\n      \"display_name\": \"Alex Organizer\",\n      \"amount\": 500,\n      \"currency\": \"USD\",\n      \"paid\": true,\n      \"paid_at\": \"2026-07-23T07:42:38.190Z\"\n    },\n    {\n      \"membership_id\": \"ae5de9cf-8d9c-4b51-bfa7-8993e5e1be46\",\n      \"display_name\": \"Sam Friend\",\n      \"amount\": 500,\n      \"currency\": \"USD\",\n      \"paid\": false,\n      \"paid_at\": null\n    }\n  ]\n}"
-            },
-            {
-              "name": "Event not unlocked",
-              "originalRequest": {
-                "method": "GET",
-                "url": {
-                  "raw": "{{base_url}}/api/v1/events/{{event_id}}/costs",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "events",
-                    "{{event_id}}",
-                    "costs"
-                  ]
-                },
-                "description": "Requires the event to be Pro-unlocked (group owner is Pro, or a valid Event Pass is bound to this event)."
-              },
-              "status": "Forbidden",
-              "code": 403,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"error\": {\n    \"code\": \"requires_pro\",\n    \"message\": \"This event needs an Event Pass or a Pro organizer.\",\n    \"details\": {\n      \"paywall_trigger\": \"premium_action\"\n    }\n  },\n  \"request_id\": \"8a00405e-e531-4474-8d32-cede707cf6a1\"\n}"
-            }
-          ]
-        },
-        {
-          "name": "Mark Member Paid",
-          "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"paid\": true\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/events/{{event_id}}/costs/{{membership_id}}",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "events",
-                "{{event_id}}",
-                "costs",
-                "{{membership_id}}"
-              ]
-            }
-          },
-          "response": [
-            {
-              "name": "Marked paid",
-              "originalRequest": {
-                "method": "PATCH",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"paid\": true\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{base_url}}/api/v1/events/{{event_id}}/costs/{{membership_id}}",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "events",
-                    "{{event_id}}",
-                    "costs",
-                    "{{membership_id}}"
-                  ]
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"id\": \"e5f6a7b8-9c0d-4e1f-2a3b-4c5d6e7f8a9b\",\n  \"event_id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"membership_id\": \"42b49369-436f-4303-b243-423f4df404e9\",\n  \"amount\": 500,\n  \"currency\": \"USD\",\n  \"paid\": true,\n  \"paid_at\": \"2026-07-23T07:42:38.190Z\",\n  \"marked_by\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n}"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "10. Stats (Pro)",
+      "name": "9. Stats (Pro)",
       "item": [
         {
           "name": "Get Group Stats (month)",
@@ -3369,7 +3055,7 @@
       ]
     },
     {
-      "name": "11. Notifications",
+      "name": "10. Notifications",
       "item": [
         {
           "name": "Register Push Device",
@@ -3649,402 +3335,7 @@
       ]
     },
     {
-      "name": "12. Billing",
-      "item": [
-        {
-          "name": "Verify StoreKit Transaction",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"signed_transaction\": \"<paste a real StoreKit 2 JWS Transaction.jwsRepresentation here>\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/billing/verify",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "billing",
-                "verify"
-              ]
-            },
-            "description": "Requires a real signed transaction from a StoreKit sandbox purchase — the server verifies the x5c certificate chain against Apple's root of trust."
-          },
-          "response": [
-            {
-              "name": "Pro unlocked",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"signed_transaction\": \"<paste a real StoreKit 2 JWS Transaction.jwsRepresentation here>\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{base_url}}/api/v1/billing/verify",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "billing",
-                    "verify"
-                  ]
-                },
-                "description": "Requires a real signed transaction from a StoreKit sandbox purchase — the server verifies the x5c certificate chain against Apple's root of trust."
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"is_pro\": true,\n  \"subscription\": {\n    \"id\": \"e1f2a3b4-5c6d-4e7f-8a9b-0c1d2e3f4a5b\",\n    \"user_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n    \"original_transaction_id\": \"1000000000000001\",\n    \"product_id\": \"whenwe.pro.annual\",\n    \"status\": \"active\",\n    \"expires_at\": \"2027-07-23T00:00:00.000Z\",\n    \"auto_renew\": true,\n    \"environment\": \"sandbox\",\n    \"latest_transaction_id\": \"1000000000000001\",\n    \"created_at\": \"2026-07-23T07:42:38.190Z\",\n    \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n  },\n  \"active_event_passes\": []\n}"
-            },
-            {
-              "name": "Invalid signature",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"signed_transaction\": \"<paste a real StoreKit 2 JWS Transaction.jwsRepresentation here>\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{base_url}}/api/v1/billing/verify",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "billing",
-                    "verify"
-                  ]
-                },
-                "description": "Requires a real signed transaction from a StoreKit sandbox purchase — the server verifies the x5c certificate chain against Apple's root of trust."
-              },
-              "status": "Unprocessable Entity",
-              "code": 422,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"error\": {\n    \"code\": \"validation_error\",\n    \"message\": \"Missing x5c certificate chain in JWS header.\"\n  },\n  \"request_id\": \"8a00405e-e531-4474-8d32-cede707cf6a1\"\n}"
-            }
-          ]
-        },
-        {
-          "name": "Get Entitlements",
-          "request": {
-            "method": "GET",
-            "url": {
-              "raw": "{{base_url}}/api/v1/billing/entitlements",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "billing",
-                "entitlements"
-              ]
-            }
-          },
-          "response": [
-            {
-              "name": "Entitlements",
-              "originalRequest": {
-                "method": "GET",
-                "url": {
-                  "raw": "{{base_url}}/api/v1/billing/entitlements",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "billing",
-                    "entitlements"
-                  ]
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"is_pro\": true,\n  \"subscription\": {\n    \"id\": \"e1f2a3b4-5c6d-4e7f-8a9b-0c1d2e3f4a5b\",\n    \"user_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n    \"original_transaction_id\": \"1000000000000001\",\n    \"product_id\": \"whenwe.pro.annual\",\n    \"status\": \"active\",\n    \"expires_at\": \"2027-07-23T00:00:00.000Z\",\n    \"auto_renew\": true,\n    \"environment\": \"sandbox\",\n    \"latest_transaction_id\": \"1000000000000001\",\n    \"created_at\": \"2026-07-23T07:42:38.190Z\",\n    \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n  },\n  \"active_event_passes\": []\n}"
-            }
-          ]
-        },
-        {
-          "name": "Redeem Event Pass",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"transaction_id\": \"{{transaction_id}}\",\n  \"event_id\": \"{{event_id}}\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/billing/event-pass/redeem",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "billing",
-                "event-pass",
-                "redeem"
-              ]
-            }
-          },
-          "response": [
-            {
-              "name": "Redeemed",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"transaction_id\": \"{{transaction_id}}\",\n  \"event_id\": \"{{event_id}}\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{base_url}}/api/v1/billing/event-pass/redeem",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "billing",
-                    "event-pass",
-                    "redeem"
-                  ]
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"id\": \"c9d0e1f2-3a4b-4c5d-6e7f-8a9b0c1d2e3f\",\n  \"user_id\": \"9d3f1a2e-4b5c-4d6e-8f7a-1b2c3d4e5f60\",\n  \"event_id\": \"c9e9e0c5-f9c3-4d16-9c53-58237bd06c4b\",\n  \"transaction_id\": \"1000000000000001\",\n  \"redeemed_at\": \"2026-07-23T07:42:38.190Z\",\n  \"expires_at\": \"2026-09-02T19:00:00.000Z\",\n  \"created_at\": \"2026-07-23T07:42:38.190Z\",\n  \"updated_at\": \"2026-07-23T07:42:38.190Z\"\n}"
-            },
-            {
-              "name": "Pass not found",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"transaction_id\": \"{{transaction_id}}\",\n  \"event_id\": \"{{event_id}}\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{base_url}}/api/v1/billing/event-pass/redeem",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "billing",
-                    "event-pass",
-                    "redeem"
-                  ]
-                }
-              },
-              "status": "Not Found",
-              "code": 404,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"Event pass not found.\"\n  },\n  \"request_id\": \"8a00405e-e531-4474-8d32-cede707cf6a1\"\n}"
-            }
-          ]
-        },
-        {
-          "name": "Apple Server Notification (webhook)",
-          "request": {
-            "auth": {
-              "type": "noauth"
-            },
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"signedPayload\": \"<paste a real App Store Server Notification v2 signedPayload JWS here>\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/billing/webhooks/apple",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "billing",
-                "webhooks",
-                "apple"
-              ]
-            },
-            "description": "Called directly by Apple in production — no bearer auth, the JWS signature is the authentication. Idempotent by notificationUUID."
-          },
-          "response": [
-            {
-              "name": "Acknowledged",
-              "originalRequest": {
-                "auth": {
-                  "type": "noauth"
-                },
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"signedPayload\": \"<paste a real App Store Server Notification v2 signedPayload JWS here>\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{base_url}}/api/v1/billing/webhooks/apple",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "billing",
-                    "webhooks",
-                    "apple"
-                  ]
-                },
-                "description": "Called directly by Apple in production — no bearer auth, the JWS signature is the authentication. Idempotent by notificationUUID."
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"received\": true\n}"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "13. Web (Tokenless RSVP)",
+      "name": "11. Web (Tokenless RSVP)",
       "item": [
         {
           "name": "Get Public Event Page",
@@ -4326,7 +3617,7 @@
       ]
     },
     {
-      "name": "14. Widget",
+      "name": "12. Widget",
       "item": [
         {
           "name": "Get Next Event (widget payload)",
@@ -4409,7 +3700,7 @@
       ]
     },
     {
-      "name": "15. Support",
+      "name": "13. Support",
       "item": [
         {
           "name": "Search Help Articles",
@@ -4639,7 +3930,7 @@
       ]
     },
     {
-      "name": "16. Analytics",
+      "name": "14. Analytics",
       "item": [
         {
           "name": "Ingest Single Event",
@@ -4818,7 +4109,7 @@
       ]
     },
     {
-      "name": "17. Health",
+      "name": "15. Health",
       "item": [
         {
           "name": "Liveness",

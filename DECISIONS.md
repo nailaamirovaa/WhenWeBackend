@@ -10,9 +10,9 @@ Defaults chosen where the spec left a decision open, plus anything a future main
 
 ## Auth
 
+- **No phone auth.** The original spec's phone OTP flow was dropped in favor of Sign in with Apple + Sign in with Google only — both identity providers verify a client-supplied identity token (`identity_token` / `id_token`) against the provider's real JWKS, find-or-create the `User` by `appleUserId`/`googleUserId`, and issue the same token pair either way. `User` no longer has a phone field at all.
 - Refresh tokens are stored as `${rowId}.${secret}` — the row id is a cheap lookup key, the secret is argon2-hashed at rest (`src/modules/auth/refresh-token.util.ts`). Reusing an already-rotated token revokes every session for that user (theft detection), per §10.
-- OTP codes are argon2-hashed, single-use, rate-limited by a resend cooldown and a max-attempts lock (`PhoneVerification`).
-- `SMS_PROVIDER=console` (default) logs OTP codes instead of sending real SMS — flip to `twilio` once credentials are configured.
+- `GoogleIdentityService` mirrors `AppleIdentityService` exactly (verify signature + issuer + audience via `jose`'s `createRemoteJWKSet`, against `https://www.googleapis.com/oauth2/v3/certs`). `GOOGLE_CLIENT_ID` accepts a comma-separated list if you issue tokens from more than one OAuth client (e.g. iOS + web).
 
 ## Tokenless web members
 
@@ -27,11 +27,12 @@ Defaults chosen where the spec left a decision open, plus anything a future main
 - `waitlist_enabled` on event creation is silently forced to `false` for non-Pro organizers rather than rejecting the whole request — `capacity`/`min_players` themselves are treated as core free-tier scheduling features (the "Game on" moment is core value even for free users); only the *managed* waitlist automation and its dedicated screen are Pro-gated per §5.6.
 - "Same event created a second time manually" (`paywall_trigger: repeat_event`) is a heuristic, not a hard rule: same weekday and within an hour of another non-recurring event created in the same group in the last 30 days. It's a soft nudge returned alongside the created event, not a blocker.
 
-## Entitlements
+## Entitlements — billing/payments removed for now
 
-- There is one paying Organizer per group, so group-level Pro features check **the group owner's** subscription, not the requesting member's:
-  - `GET/POST /events/:id/costs` and `GET /groups/:id/stats*` use `EntitlementService.eventUnlocked` / a direct owner check, so a free member can view Pro-organizer content, and a Pro organizer's group works for all its members.
-  - `POST /groups/:id/recurring` uses the generic `@RequiresPro()` guard (checks the caller's own subscription) because only the organizer can call it in the first place (`GroupAuthzService.requireOrganizer` runs first).
+- **Payments (cost tracking) and Billing (StoreKit + App Store Server Notifications) have been removed entirely** — no `EventCharge`, `Subscription`, or `EventPass` models, no `/billing/*` or `/events/:id/costs*` endpoints. These are being rebuilt separately later.
+- The Pro/free distinction itself was **kept**, deliberately, so Recurring and Stats don't need rework when billing comes back: `User.isPro` is now just a plain boolean column with no mechanism to set it to `true` via the API (there's no purchase flow anymore). `EntitlementService.isPro(userId)` reads that column directly. Every group defaults to free, so `POST /groups/:id/recurring` and `GET /groups/:id/stats*` currently 403 with `requires_pro` for everyone — that's expected, not a bug, until billing is reintroduced (at which point something — an admin action, a reinstated billing module, whatever — needs to flip that column).
+- `Event.cost_per_person` / `currency` fields were removed from the schema along with Payments, since they only existed to support cost-splitting.
+- There is one paying Organizer per group by design, so when billing does come back, group-level Pro features should check **the group owner's** entitlement, not the requesting member's — `POST /groups/:id/recurring` already does this correctly since only the organizer can call it (`GroupAuthzService.requireOrganizer` runs first), and `StatsService` explicitly checks `entitlementService.isPro(group.ownerId)` rather than the viewing member's own status.
 
 ## Notifications
 
@@ -40,10 +41,8 @@ Defaults chosen where the spec left a decision open, plus anything a future main
   - "Game on" (min-players reached) *is* `game_confirmed`, and is the one category that bypasses quiet hours by default (`BYPASS_QUIET_HOURS` in `notifications.service.ts` — a code-level set, since the spec says "make this configurable" without specifying where that config lives).
 - Rapid RSVP changes are coalesced by a 30-second Redis dedupe key per `(category, event_id)` — the second push attempt within that window is suppressed rather than queued, which is a pragmatic reading of "collapse into one coalesced update."
 
-## Billing
+## Analytics
 
-- App Store JWS payloads (StoreKit 2 signed transactions, App Store Server Notifications v2) are verified by walking the `x5c` certificate chain with Node's built-in `X509Certificate` (link-by-link signature + validity-window checks), rather than pulling in a third-party Apple-specific JWT library. Root-of-trust pinning against Apple's Root CA is best-effort: if `APPSTORE_ROOT_CERTS_PATH` isn't configured, chain-link and expiry checks still run, but the final hop isn't pinned to a known Apple root (logged as a warning).
-- Webhook notifications can only be attributed to a `Subscription` row that already exists (created by a prior `POST /billing/verify` call), matched on `originalTransactionId`. Apple's recommended way to attribute a *cold* notification (one that arrives before the app ever calls `/verify`) is `appAccountToken`, which isn't wired up in this pass — such notifications are logged and skipped. Flagged here as the one known gap in the billing flow.
 - The "weekly active group" north-star metric (§11) is computed as a Prisma aggregation query on demand (`AnalyticsService.getWeeklyActiveGroups`) rather than a real Postgres materialized view, to avoid an extra migration for v1. The nightly stats-rollup job caches its result to Redis; swap the query body for a `REFRESH MATERIALIZED VIEW` read if/when volume demands it.
 
 ## Share card image
@@ -56,10 +55,10 @@ Defaults chosen where the spec left a decision open, plus anything a future main
 
 ## What's implemented but unverified against live third parties
 
-Everything below compiles, type-checks, and follows the documented protocol, but couldn't be exercised against Apple's real infrastructure from this environment (no Apple Developer credentials/devices available here):
+Everything below compiles, type-checks, and follows the documented protocol, but couldn't be exercised against real Apple/Google infrastructure from this environment (no real OAuth credentials or signed identity tokens available here):
 
 - APNs delivery via the real HTTP/2 token-based client (`Http2ApnsProvider`) — defaults to `APNS_PROVIDER=console`, which logs instead of sending.
 - Sign in with Apple identity token verification (`AppleIdentityService`) — implemented against Apple's real JWKS endpoint, untested against a real signed token.
-- App Store Server API calls and Server Notifications v2 signature verification — implemented against Apple's real host/JWS format, untested against a real notification.
+- Sign in with Google identity token verification (`GoogleIdentityService`) — implemented against Google's real JWKS endpoint, untested against a real signed token.
 
-Everything else — phone OTP auth, groups, events, tokenless web RSVP, realtime broadcast, waitlist/capacity/confirmation logic, notification quiet-hours/dedupe, and the free-tier group paywall — was run end-to-end against a real local Postgres 16 + Redis 7 during development (not mocked), including a live WebSocket client watching `rsvp.updated`/`event.confirmed` land within the required ~1s.
+Everything else — groups, events, tokenless web RSVP, realtime broadcast, waitlist/capacity/confirmation logic, notification quiet-hours/dedupe, and the free-tier group paywall — was run end-to-end against a real local Postgres 16 + Redis 7 during development (not mocked), including a live WebSocket client watching `rsvp.updated`/`event.confirmed` land within the required ~1s. The golden-path e2e test exercises Apple sign-in with a stubbed `AppleIdentityService` (same technique as testing Google would use) so the rest of the flow can run without a real Apple-signed token.

@@ -62,16 +62,6 @@ export class CreateEventDto {
   min_players?: number;
 
   @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @Min(0)
-  cost_per_person?: number;
-
-  @IsOptional()
-  @IsString()
-  currency?: string;
-
-  @IsOptional()
   @IsBoolean()
   waitlist_enabled?: boolean;
 }

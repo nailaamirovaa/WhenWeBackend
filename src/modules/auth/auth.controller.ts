@@ -1,11 +1,9 @@
 import { Body, Controller, HttpCode, HttpStatus, Post, Req } from '@nestjs/common';
-import { Throttle } from '@nestjs/throttler';
 import { Request } from 'express';
 import { ApiTags } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
-import { PhoneStartDto } from './dto/phone-start.dto';
-import { PhoneVerifyDto } from './dto/phone-verify.dto';
 import { AppleAuthDto } from './dto/apple-auth.dto';
+import { GoogleAuthDto } from './dto/google-auth.dto';
 import { RefreshDto } from './dto/refresh.dto';
 import { LogoutDto } from './dto/logout.dto';
 
@@ -14,28 +12,20 @@ import { LogoutDto } from './dto/logout.dto';
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
-  @Throttle({ default: { limit: 3, ttl: 60 } })
-  @Post('phone/start')
+  @Post('apple')
   @HttpCode(HttpStatus.OK)
-  startPhone(@Body() dto: PhoneStartDto) {
-    return this.authService.startPhoneVerification(dto.phone_e164);
-  }
-
-  @Throttle({ default: { limit: 5, ttl: 60 } })
-  @Post('phone/verify')
-  @HttpCode(HttpStatus.OK)
-  verifyPhone(@Body() dto: PhoneVerifyDto, @Req() req: Request) {
-    return this.authService.verifyPhoneCode(dto.phone_e164, dto.code, {
+  apple(@Body() dto: AppleAuthDto, @Req() req: Request) {
+    return this.authService.authenticateWithApple(dto.identity_token, dto.full_name, {
       deviceId: dto.device_id,
       platform: dto.platform,
       userAgent: req.headers['user-agent'],
     });
   }
 
-  @Post('apple')
+  @Post('google')
   @HttpCode(HttpStatus.OK)
-  apple(@Body() dto: AppleAuthDto, @Req() req: Request) {
-    return this.authService.authenticateWithApple(dto.identity_token, dto.full_name, {
+  google(@Body() dto: GoogleAuthDto, @Req() req: Request) {
+    return this.authService.authenticateWithGoogle(dto.id_token, dto.full_name, {
       deviceId: dto.device_id,
       platform: dto.platform,
       userAgent: req.headers['user-agent'],
