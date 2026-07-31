@@ -34,6 +34,43 @@ Defaults chosen where the spec left a decision open, plus anything a future main
 - `Event.cost_per_person` / `currency` fields were removed from the schema along with Payments, since they only existed to support cost-splitting.
 - There is one paying Organizer per group by design, so when billing does come back, group-level Pro features should check **the group owner's** entitlement, not the requesting member's — `POST /groups/:id/recurring` already does this correctly since only the organizer can call it (`GroupAuthzService.requireOrganizer` runs first), and `StatsService` explicitly checks `entitlementService.isPro(group.ownerId)` rather than the viewing member's own status.
 
+## Open question for when Payments is rebuilt: how cost is modelled
+
+The removed `Event.cost_per_person` field assumed **per-head pricing** — a fixed amount each person owes, with the total derived as `perPerson × attendees`. For WhenWe's actual activities that's backwards most of the time.
+
+Two genuinely different models:
+
+- **Per-head** (poker buy-in, per-person gym entry): `costPerPerson` is fixed, total is derived.
+- **Flat-total** (pitch rental, court booking, a case of drinks): `totalCost` is fixed, and **per-person is derived from the attendee count — so it moves as RSVPs change.**
+
+Most of the supported activity types (football, badminton, board games, gaming) are venue rentals, i.e. flat-total. Football especially, which is the headline use case. The iOS mock still carries the old assumption and shows it in a self-contradictory label: `"₼5 per player · pitch fee"` — a flat venue fee rendered as a fixed per-player amount.
+
+**Why this isn't just a display concern.** A derived per-person amount is a moving target for settlement:
+
+> Pitch is 70₼. 10 going → 7₼ each. Emin pays 7₼. Two drop out → now 8.75₼ each. Is Emin "paid"?
+
+That is what breaks a `paid: Bool` ledger. Two mitigations, and both are worth doing:
+
+1. **Estimate, then lock.** Show "≈7₼ each" while the event is open, and freeze the split at a defined moment — event confirmation, or an explicit "Settle up" action by the organizer. After locking, amounts don't move even if attendance does.
+2. **Store amounts, not booleans.** `amountOwed` + `amountPaid` per member instead of `paid: Bool`, so a re-split just recomputes `outstanding = owed − paid`, and partial/overpayment falls out for free.
+
+Rough shape to aim for:
+
+```
+Event.costMode: "fixed_per_person" | "split_total"
+Event.costAmount: Int          // minor units, interpreted per costMode
+Event.currency: String         // the iOS UI currently hardcodes ₼
+Event.costLockedAt: DateTime?  // when the split froze
+
+EventCharge { eventId, membershipId, amountOwed, amountPaid, paidAt, markedBy }
+```
+
+Money stays `Int` minor units, never `Double` — the original spec got that right. If carrying `costMode` isn't worth the complexity, default to `split_total`; per-head is expressible as `total = perHead × expectedCount` anyway.
+
+**Related wrinkle:** `Rsvp.guest_count` already exists (+N guests). If a member brings 2 friends they almost certainly owe 3 shares, which means the split should divide by **head count** (`going + guests`), not member count. Decide this at the same time — it changes the formula.
+
+**Near-term iOS consequence:** the Create Event screen currently asks for "cost per person" (`CreateEventViewModel.costPerPerson`, wired to a `TextField` in `CreateEventOptionsStepView`). Under `split_total` that input becomes "total cost" — different label, different semantics, and `costPerPerson` becomes a computed display value rather than an input. The field is currently unwired (no cost field exists on `CreateEventRequestDTO`), so nothing is broken, but this should be settled before that screen is finalized.
+
 ## Notifications
 
 - The schema (§3.8) defines exactly five preference booleans. Two behaviors from §5.10/§7 don't have their own toggle, so they're folded into existing categories rather than growing the schema:
