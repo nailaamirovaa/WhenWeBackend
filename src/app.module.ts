@@ -3,6 +3,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { BullModule } from '@nestjs/bullmq';
+import Redis from 'ioredis';
 
 import configuration from './common/config/configuration';
 import { PrismaModule } from './common/prisma/prisma.module';
@@ -52,7 +53,7 @@ import { JobsModule } from './jobs/jobs.module';
     BullModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        connection: { url: config.get<string>('redis.url') },
+        connection: new Redis(config.get<string>('redis.url')!, { maxRetriesPerRequest: null }),
       }),
     }),
 
