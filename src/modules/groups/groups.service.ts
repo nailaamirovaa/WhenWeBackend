@@ -12,6 +12,7 @@ import {
 import { CreateGroupDto } from './dto/create-group.dto';
 import { UpdateGroupDto } from './dto/update-group.dto';
 import { AddMemberDto } from './dto/add-member.dto';
+import { EventsService } from '../events/events.service';
 
 @Injectable()
 export class GroupsService {
@@ -20,6 +21,7 @@ export class GroupsService {
     private readonly entitlementService: EntitlementService,
     private readonly authz: GroupAuthzService,
     private readonly memberTokenService: MemberTokenService,
+    private readonly eventsService: EventsService,
   ) {}
 
   async create(userId: string, dto: CreateGroupDto) {
@@ -68,18 +70,30 @@ export class GroupsService {
     });
 
     return Promise.all(
-      groups.map(async (group) => ({
-        ...group,
-        next_event: await this.prisma.event.findFirst({
-          where: {
-            groupId: group.id,
-            deletedAt: null,
-            status: { in: ['open', 'confirmed'] },
-            startsAt: { gte: new Date() },
-          },
-          orderBy: { startsAt: 'asc' },
-        }),
-      })),
+      groups.map(async (group) => {
+        const [memberCount, nextEvent] = await Promise.all([
+          this.prisma.membership.count({
+            where: { groupId: group.id, status: 'active' },
+          }),
+          this.prisma.event.findFirst({
+            where: {
+              groupId: group.id,
+              deletedAt: null,
+              status: { in: ['open', 'confirmed'] },
+              startsAt: { gte: new Date() },
+            },
+            orderBy: { startsAt: 'asc' },
+          }),
+        ]);
+
+        return {
+          ...group,
+          member_count: memberCount,
+          next_event: nextEvent
+            ? { ...nextEvent, counts: await this.eventsService.computeCounts(nextEvent.id) }
+            : null,
+        };
+      }),
     );
   }
 
