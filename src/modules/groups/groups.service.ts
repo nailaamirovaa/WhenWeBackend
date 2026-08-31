@@ -163,6 +163,45 @@ export class GroupsService {
     };
   }
 
+  async joinByInviteCode(inviteCode: string, userId: string) {
+    const group = await this.prisma.group.findUnique({
+      where: { inviteCode },
+    });
+    if (!group || group.deletedAt || group.archivedAt) {
+      throw new NotFoundException('Group invite');
+    }
+
+    const existing = await this.prisma.membership.findFirst({
+      where: { groupId: group.id, userId },
+    });
+    if (existing) {
+      if (existing.status === 'removed') {
+        throw new ConflictException(
+          'membership_removed',
+          'You were removed from this group. Ask an organizer to add you back.',
+        );
+      }
+      return existing;
+    }
+
+    const user = await this.prisma.user.findUnique({ where: { id: userId } });
+    if (!user) {
+      throw new NotFoundException('User');
+    }
+
+    return this.prisma.membership.create({
+      data: {
+        groupId: group.id,
+        userId,
+        displayName: user.fullName ?? 'Member',
+        avatarUrl: user.avatarUrl,
+        role: 'member',
+        status: 'active',
+        joinedVia: 'link',
+      },
+    });
+  }
+
   async addMember(groupId: string, userId: string, dto: AddMemberDto) {
     await this.authz.requireOrganizer(groupId, userId);
     return this.prisma.membership.create({

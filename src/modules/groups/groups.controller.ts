@@ -27,10 +27,19 @@ export class GroupsController {
     return this.groupsService.listForUser(user.id);
   }
 
-  // Public deep-link landing preview — no auth.
   @Get('join/:inviteCode')
   joinPreview(@Param('inviteCode') inviteCode: string) {
     return this.groupsService.getJoinPreview(inviteCode);
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @Post('join/:inviteCode')
+  join(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('inviteCode') inviteCode: string,
+  ) {
+    return this.groupsService.joinByInviteCode(inviteCode, user.id);
   }
 
   @ApiBearerAuth()

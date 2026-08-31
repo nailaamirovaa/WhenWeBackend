@@ -100,6 +100,26 @@ export class EventsService {
     return buildPage(events, pagination.limit, (e) => e.startsAt);
   }
 
+  async getPendingAttendance(userId: string) {
+    const rsvps = await this.prisma.rsvp.findMany({
+      where: {
+        response: 'going',
+        attended: null,
+        membership: { userId },
+        event: { status: 'completed', deletedAt: null },
+      },
+      include: { event: true },
+      orderBy: { event: { startsAt: 'desc' } },
+    });
+
+    return rsvps.map((r) => ({
+      event_id: r.event.id,
+      title: r.event.title,
+      starts_at: r.event.startsAt,
+      location_name: r.event.locationName,
+    }));
+  }
+
   async update(eventId: string, userId: string, dto: UpdateEventDto) {
     const event = await this.requireOrganizerAccess(eventId, userId);
     const updated = await this.prisma.event.update({
@@ -174,7 +194,6 @@ export class EventsService {
     return { going, maybe, not_going: notGoing, waiting: waitingEntries.length };
   }
 
-  /** Core state machine (§3.3, §3.6, §7): recompute waitlist fill + confirmed/open transitions. */
   async recomputeStatus(eventId: string) {
     const event = await this.prisma.event.findUnique({ where: { id: eventId } });
     if (!event || event.status === 'cancelled' || event.status === 'completed') return;

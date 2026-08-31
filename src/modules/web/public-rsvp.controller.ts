@@ -26,10 +26,12 @@ export class PublicRsvpController {
     const cookies = parseCookies(req.headers.cookie);
     const result = await this.webService.submitRsvp(shareSlug, dto, cookies[MEMBER_TOKEN_COOKIE]);
 
+    const isHttps = req.secure || req.headers['x-forwarded-proto'] === 'https';
+
     res.cookie(MEMBER_TOKEN_COOKIE, result.member_token, {
       httpOnly: true,
       sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
+      secure: isHttps,
       maxAge: 1000 * 60 * 60 * 24 * 180,
     });
 

@@ -1,4 +1,4 @@
-import { Body, Controller, HttpCode, HttpStatus, Param, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, HttpCode, HttpStatus, Param, Patch, Post, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard, AuthenticatedUser } from '../../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
@@ -8,6 +8,7 @@ import { PrismaService } from '../../common/prisma/prisma.service';
 import { NotFoundException } from '../../common/errors/app.exception';
 import { RsvpService } from './rsvp.service';
 import { RsvpDto } from './dto/rsvp.dto';
+import { MarkAttendanceDto } from './dto/mark-attendance.dto';
 import { IdempotencyService } from '../../common/idempotency/idempotency.service';
 
 @ApiTags('rsvp')
@@ -47,5 +48,18 @@ export class RsvpController {
 
     await this.idempotencyService.store('rsvp', idempotencyKey, result);
     return result;
+  }
+
+  @Patch('attendance')
+  async markAttendance(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') eventId: string,
+    @Body() dto: MarkAttendanceDto,
+  ) {
+    const event = await this.prisma.event.findUnique({ where: { id: eventId } });
+    if (!event || event.deletedAt) throw new NotFoundException('Event');
+
+    const membership = await this.authz.requireMembership(event.groupId, user.id);
+    return this.rsvpService.markAttendance(eventId, membership.id, dto.attended);
   }
 }

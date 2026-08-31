@@ -47,13 +47,24 @@ export class RsvpService {
     return rsvp;
   }
 
+  async markAttendance(eventId: string, membershipId: string, attended: boolean) {
+    const rsvp = await this.prisma.rsvp.findUnique({
+      where: { eventId_membershipId: { eventId, membershipId } },
+    });
+    if (!rsvp) throw new NotFoundException('Rsvp');
+
+    return this.prisma.rsvp.update({
+      where: { eventId_membershipId: { eventId, membershipId } },
+      data: { attended },
+    });
+  }
+
   async removeRsvp(eventId: string, membershipId: string) {
     await this.prisma.rsvp.deleteMany({ where: { eventId, membershipId } });
     await this.waitlistService.removeEntry(eventId, membershipId);
     await this.eventsService.recomputeStatus(eventId);
   }
 
-  /** Decide whether a `going` response fits under capacity or must join the waitlist. */
   private async reconcileCapacity(eventId: string, membershipId: string, capacity: number | null) {
     if (!capacity) {
       await this.waitlistService.removeEntry(eventId, membershipId);

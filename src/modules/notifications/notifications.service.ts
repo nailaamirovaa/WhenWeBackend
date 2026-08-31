@@ -15,7 +15,8 @@ export type NotificationCategory =
   | 'game_confirmed'
   | 'day_before_nudge'
   | 'weekly_recurring_ask'
-  | 'waitlist_promoted';
+  | 'waitlist_promoted'
+  | 'attendance_check';
 
 const CATEGORY_COPY: Record<NotificationCategory, { title: string; body: (d: any) => string }> = {
   new_game_posted: { title: 'New game posted', body: () => 'A new event was just posted.' },
@@ -27,9 +28,9 @@ const CATEGORY_COPY: Record<NotificationCategory, { title: string; body: (d: any
     title: "You're in!",
     body: () => 'A spot opened up and you were promoted off the waitlist.',
   },
+  attendance_check: { title: 'Did you make it?', body: () => 'Let us know if you showed up.' },
 };
 
-// Time-sensitive categories that may bypass quiet hours (§8 — configurable).
 const BYPASS_QUIET_HOURS: Set<NotificationCategory> = new Set(['game_confirmed']);
 
 @Injectable()
@@ -82,13 +83,13 @@ export class NotificationsService {
         gameConfirmed: dto.game_confirmed,
         dayBeforeNudge: dto.day_before_nudge,
         weeklyRecurringAsk: dto.weekly_recurring_ask,
+        attendanceCheck: dto.attendance_check,
         quietStart: dto.quiet_start,
         quietEnd: dto.quiet_end,
       },
     });
   }
 
-  /** Entry point for the rest of the app: gate on preference + quiet hours, then send or defer. */
   async notifyUser(
     userId: string,
     category: NotificationCategory,
@@ -173,6 +174,7 @@ export class NotificationsService {
       game_confirmed: pref.gameConfirmed,
       day_before_nudge: pref.dayBeforeNudge,
       weekly_recurring_ask: pref.weeklyRecurringAsk,
+      attendance_check: pref.attendanceCheck,
     };
     return map[category] ?? true; // waitlist_promoted etc. always allowed
   }

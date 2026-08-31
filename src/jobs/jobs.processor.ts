@@ -7,6 +7,7 @@ import { WaitlistSweepHandler } from './handlers/waitlist-sweep.handler';
 import { ConfirmedWatcherHandler } from './handlers/confirmed-watcher.handler';
 import { TokenHygieneHandler } from './handlers/token-hygiene.handler';
 import { StatsRollupHandler } from './handlers/stats-rollup.handler';
+import { AttendanceCheckHandler } from './handlers/attendance-check.handler';
 
 export const JOB_NAMES = {
   RECURRING_MATERIALIZER: 'recurring-materializer',
@@ -15,6 +16,7 @@ export const JOB_NAMES = {
   CONFIRMED_WATCHER: 'confirmed-watcher',
   TOKEN_HYGIENE: 'token-hygiene',
   STATS_ROLLUP: 'stats-rollup',
+  ATTENDANCE_CHECK: 'attendance-check',
 } as const;
 
 @Processor('jobs')
@@ -28,6 +30,7 @@ export class JobsProcessor extends WorkerHost {
     private readonly confirmedWatcher: ConfirmedWatcherHandler,
     private readonly tokenHygiene: TokenHygieneHandler,
     private readonly statsRollup: StatsRollupHandler,
+    private readonly attendanceCheck: AttendanceCheckHandler,
   ) {
     super();
   }
@@ -47,6 +50,8 @@ export class JobsProcessor extends WorkerHost {
         return this.tokenHygiene.run();
       case JOB_NAMES.STATS_ROLLUP:
         return this.statsRollup.run();
+      case JOB_NAMES.ATTENDANCE_CHECK:
+        return this.attendanceCheck.run();
       default:
         this.logger.warn(`Unknown job name: ${job.name}`);
     }

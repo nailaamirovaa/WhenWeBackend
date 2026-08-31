@@ -10,7 +10,6 @@ const DEFAULT_JOB_OPTS = {
   backoff: { type: 'exponential', delay: 10_000 } as const,
 };
 
-/** Registers each background job as a repeatable BullMQ job on boot (idempotent — same jobId is a no-op if unchanged). */
 @Injectable()
 export class JobsScheduler implements OnModuleInit {
   private readonly logger = new Logger('JobsScheduler');
@@ -24,6 +23,7 @@ export class JobsScheduler implements OnModuleInit {
     await this.upsert(JOB_NAMES.CONFIRMED_WATCHER, 5 * 60_000);
     await this.upsert(JOB_NAMES.TOKEN_HYGIENE, 24 * 3600_000);
     await this.upsert(JOB_NAMES.STATS_ROLLUP, 24 * 3600_000);
+    await this.upsert(JOB_NAMES.ATTENDANCE_CHECK, 15 * 60_000);
     this.logger.log('Repeatable jobs scheduled.');
   }
 

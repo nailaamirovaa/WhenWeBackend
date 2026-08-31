@@ -50,6 +50,11 @@ export class EventsController {
     return this.eventsService.listUpcomingForUser(user.id, pagination);
   }
 
+  @Get('events/pending-attendance')
+  getPendingAttendance(@CurrentUser() user: AuthenticatedUser) {
+    return this.eventsService.getPendingAttendance(user.id);
+  }
+
   @Get('events/:id')
   get(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string) {
     return this.eventsService.get(id, user.id);

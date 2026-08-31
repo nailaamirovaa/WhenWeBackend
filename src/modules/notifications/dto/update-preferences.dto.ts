@@ -24,6 +24,10 @@ export class UpdatePreferencesDto {
   weekly_recurring_ask?: boolean;
 
   @IsOptional()
+  @IsBoolean()
+  attendance_check?: boolean;
+
+  @IsOptional()
   @Matches(TIME_RE, { message: 'quiet_start must be HH:mm' })
   quiet_start?: string;
 

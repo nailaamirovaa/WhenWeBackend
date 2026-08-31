@@ -1,7 +1,8 @@
 export default () => ({
   nodeEnv: process.env.NODE_ENV ?? 'development',
   port: parseInt(process.env.PORT ?? '3000', 10),
-  apiBaseUrl: process.env.API_BASE_URL ?? 'http://localhost:3000',
+  apiBaseUrl:
+    process.env.API_BASE_URL ?? process.env.RENDER_EXTERNAL_URL ?? 'http://localhost:3000',
   webRsvpOrigin: process.env.WEB_RSVP_ORIGIN ?? 'http://localhost:5173',
 
   database: {

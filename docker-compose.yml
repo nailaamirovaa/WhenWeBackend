@@ -42,8 +42,14 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3000
+      # Must be an address the phone can reach — it is baked into avatar URLs.
+      API_BASE_URL: ${API_BASE_URL:-https://added-collectibles-such-designated.trycloudflare.com}
       DATABASE_URL: postgresql://whenwe:whenwe@postgres:5432/whenwe?schema=public
       REDIS_URL: redis://redis:6379
+      # Token `aud` claims are validated against these, so they must match the
+      # iOS bundle id and the Google OAuth client the app signs in with.
+      APPLE_CLIENT_ID: ${APPLE_CLIENT_ID:-com.nailaamirova.WhenWe}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-498971098678-scpv2le433k07o0t8icpi97i2uag9hb4.apps.googleusercontent.com}
       JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-change-me-access-secret}
       JWT_ACCESS_TTL: 15m
       JWT_REFRESH_TTL_DAYS: 30
@@ -55,7 +61,10 @@ services:
       WEB_RSVP_ORIGIN: ${WEB_RSVP_ORIGIN:-http://localhost:5173}
     ports:
       - '3000:3000'
+    volumes:
+      - whenwe_uploads:/app/uploads
     command: sh -c "npx prisma migrate deploy && npx prisma db seed && node dist/main.js"
 
 volumes:
   whenwe_pgdata:
+  whenwe_uploads:

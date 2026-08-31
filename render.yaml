@@ -1,0 +1,56 @@
+databases:
+  - name: whenwe-db
+    databaseName: whenwe
+    user: whenwe
+    plan: free
+
+services:
+  - type: keyvalue
+    name: whenwe-redis
+    plan: free
+    ipAllowList: []
+
+  - type: web
+    name: whenwe-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+      - key: DATABASE_URL
+        fromDatabase:
+          name: whenwe-db
+          property: connectionString
+
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: whenwe-redis
+          property: connectionString
+
+      # Generated once by Render and kept across deploys. Rotating these signs
+      # every existing session out.
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: MEMBER_TOKEN_SECRET
+        generateValue: true
+      - key: SHARE_TOKEN_SECRET
+        generateValue: true
+
+      - key: JWT_ACCESS_TTL
+        value: 15m
+      - key: JWT_REFRESH_TTL_DAYS
+        value: "180"
+
+      # Must match the iOS bundle id, or Sign in with Apple is rejected.
+      - key: APPLE_CLIENT_ID
+        value: com.nailaamirova.WhenWe
+      - key: GOOGLE_CLIENT_ID
+        value: 498971098678-scpv2le433k07o0t8icpi97i2uag9hb4.apps.googleusercontent.com
+
+      # API_BASE_URL is intentionally unset: configuration.ts falls back to
+      # RENDER_EXTERNAL_URL, which Render sets to this service's public https
+      # address. That keeps share links correct without hardcoding the host.

@@ -8,6 +8,7 @@ import { WaitlistSweepHandler } from './handlers/waitlist-sweep.handler';
 import { ConfirmedWatcherHandler } from './handlers/confirmed-watcher.handler';
 import { TokenHygieneHandler } from './handlers/token-hygiene.handler';
 import { StatsRollupHandler } from './handlers/stats-rollup.handler';
+import { AttendanceCheckHandler } from './handlers/attendance-check.handler';
 import { EventsModule } from '../modules/events/events.module';
 import { NotificationsModule } from '../modules/notifications/notifications.module';
 import { AnalyticsModule } from '../modules/analytics/analytics.module';
@@ -28,6 +29,7 @@ import { AnalyticsModule } from '../modules/analytics/analytics.module';
     ConfirmedWatcherHandler,
     TokenHygieneHandler,
     StatsRollupHandler,
+    AttendanceCheckHandler,
   ],
 })
 export class JobsModule {}

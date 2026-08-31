@@ -252,6 +252,7 @@ model Rsvp {
   respondedAt  DateTime     @default(now()) @map("responded_at")
   source       RsvpSource   @default(app)
   guestCount   Int          @default(0) @map("guest_count")
+  attended     Boolean?     @map("attended")
   createdAt    DateTime     @default(now()) @map("created_at")
   updatedAt    DateTime     @updatedAt @map("updated_at")
 
@@ -373,6 +374,7 @@ model NotificationPreference {
   gameConfirmed       Boolean  @default(true) @map("game_confirmed")
   dayBeforeNudge      Boolean  @default(true) @map("day_before_nudge")
   weeklyRecurringAsk  Boolean  @default(true) @map("weekly_recurring_ask")
+  attendanceCheck     Boolean  @default(true) @map("attendance_check")
   quietStart          String   @default("22:00") @map("quiet_start")
   quietEnd            String   @default("08:00") @map("quiet_end")
   updatedAt           DateTime @updatedAt @map("updated_at")
